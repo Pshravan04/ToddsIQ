@@ -1,0 +1,85 @@
+<section class="section" style="padding-top:var(--space-8)">
+  <div class="container">
+    <h1 class="display-sm" style="margin-bottom:var(--space-8)">{{ 'cart.title' | t }}</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="text-center" style="padding:var(--space-16) 0">
+        <div style="font-size:4rem;margin-bottom:var(--space-4)">🛒</div>
+        <h2 style="font-family:var(--font-heading);font-weight:800;margin-bottom:1rem">{{ 'cart.empty' | t }}</h2>
+        <a href="/collections/all" class="btn btn-primary">{{ 'cart.shop_now' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="/cart" method="post" novalidate class="cart-page">
+        
+        <!-- Left: Items -->
+        <div class="cart-page__items">
+          <div class="cart-page__header">Your Items</div>
+          {%- for item in cart.items -%}
+            <div class="cart-page-item">
+              <!-- Img -->
+              <a href="{{ item.url }}">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', width: 100, height: 100, style: 'border-radius:var(--radius-md);object-fit:cover' }}
+                {%- else -%}
+                  <div style="width:100px;height:100px;background:var(--color-sky-lt);border-radius:var(--radius-md)"></div>
+                {%- endif -%}
+              </a>
+              <!-- Info -->
+              <div>
+                <a href="{{ item.url }}" style="font-family:var(--font-heading);font-weight:800;font-size:1.0625rem;display:block;margin-bottom:.25rem">{{ item.product.title }}</a>
+                {%- unless item.variant.title == 'Default Title' -%}
+                  <p style="font-size:.875rem;color:var(--color-text-muted);margin-bottom:.5rem">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                <a href="/cart/change?line={{ forloop.index }}&amp;quantity=0" style="font-size:.75rem;font-weight:700;color:var(--color-text-muted)">
+                  {% render 'icon', name: 'trash', size: 14, class: 'inline' %} Remove
+                </a>
+              </div>
+              <!-- Qty & Price -->
+              <div style="text-align:right">
+                <p style="font-family:var(--font-heading);font-weight:900;color:var(--color-primary);font-size:1.25rem;margin-bottom:.5rem">{{ item.final_line_price | money }}</p>
+                <div class="qty-control">
+                  <a href="/cart/change?line={{ forloop.index }}&amp;quantity={{ item.quantity | minus: 1 }}" class="qty-btn">−</a>
+                  <span class="qty-display">{{ item.quantity }}</span>
+                  <a href="/cart/change?line={{ forloop.index }}&amp;quantity={{ item.quantity | plus: 1 }}" class="qty-btn">+</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <!-- Right: Summary -->
+        <div class="cart-page__summary">
+          <h2 style="font-family:var(--font-heading);font-weight:800;margin-bottom:var(--space-6)">Order Summary</h2>
+          
+          <div class="order-summary-row">
+            <span>Subtotal</span>
+            <span style="font-weight:700">{{ cart.total_price | money }}</span>
+          </div>
+          <div class="order-summary-row" style="color:var(--color-text-muted)">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span>
+          </div>
+          <div class="order-summary-row" style="margin-top:var(--space-4);padding-top:var(--space-4);border-top:2px solid var(--color-border)">
+            <span style="font-weight:800">Total</span>
+            <span class="order-summary-total" style="color:var(--color-primary)">{{ cart.total_price | money }}</span>
+          </div>
+
+          <button type="submit" name="checkout" class="btn btn-primary btn-full btn-lg" style="margin-top:var(--space-6)">
+            🔒 {{ 'cart.checkout' | t }}
+          </button>
+          
+          <div style="margin-top:var(--space-5);text-align:center">
+            {% render 'payment-icons' %}
+          </div>
+        </div>
+
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Page"
+}
+{% endschema %}

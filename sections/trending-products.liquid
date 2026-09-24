@@ -1,0 +1,140 @@
+<section class="section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="section-header section-header--center text-center reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="section-header__title display-md">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="trending-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'product_card' -%}
+          {%- assign tp = all_products[block.settings.product] -%}
+          {%- if tp != blank -%}
+            <a href="{{ tp.url }}" class="trending-card reveal reveal-d{{ forloop.index }}" {{ block.shopify_attributes }}>
+              <div class="trending-card__img-wrap">
+                <!-- Tilted coloured background (Ref B) -->
+                <div class="trending-card__img-bg" style="background:{{ block.settings.bg_color }};"></div>
+                {%- if tp.featured_image -%}
+                  {{
+                    tp.featured_image
+                    | image_url: width: 500
+                    | image_tag:
+                      class: 'trending-card__img',
+                      loading: 'lazy',
+                      width: 300, height: 300,
+                      alt: tp.featured_image.alt | default: tp.title | escape
+                  }}
+                {%- else -%}
+                  <div class="trending-card__img-placeholder">{{ block.settings.placeholder_emoji | default: '🧸' }}</div>
+                {%- endif -%}
+                <span class="trending-card__arrow-btn" aria-hidden="true">{% render 'icon', name: 'arrow-right', size: 16 %}</span>
+              </div>
+              <div class="trending-card__body">
+                <h3 class="trending-card__title">{{ tp.title }}</h3>
+                <p class="trending-card__desc">{{ tp.description | strip_html | truncate: 90 }}</p>
+              </div>
+            </a>
+          {%- else -%}
+            <!-- Placeholder when no product assigned -->
+            <div class="trending-card reveal reveal-d{{ forloop.index }}" {{ block.shopify_attributes }}>
+              <div class="trending-card__img-wrap">
+                <div class="trending-card__img-bg" style="background:{{ block.settings.bg_color }};"></div>
+                <div class="trending-card__img-placeholder">{{ block.settings.placeholder_emoji | default: '🧸' }}</div>
+              </div>
+              <div class="trending-card__body">
+                <h3 class="trending-card__title">{{ block.settings.placeholder_title | default: 'ToddsIQ™ Product' }}</h3>
+                <p class="trending-card__desc">{{ block.settings.placeholder_desc | default: 'Assign a product in the theme editor.' }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trending Products",
+  "tag": "section",
+  "class": "section-trending",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Shop By Product"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Trending Right Now"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Bestselling kits loved by parents worldwide."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Tilted background colour",
+          "default": "#BFE6FF"
+        },
+        {
+          "type": "text",
+          "id": "placeholder_emoji",
+          "label": "Placeholder emoji (no product)",
+          "default": "🧸"
+        },
+        {
+          "type": "text",
+          "id": "placeholder_title",
+          "label": "Placeholder title (no product)",
+          "default": "ToddsIQ™ Product"
+        },
+        {
+          "type": "textarea",
+          "id": "placeholder_desc",
+          "label": "Placeholder description (no product)",
+          "default": "Assign a product in the theme editor."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trending Products",
+      "blocks": [
+        { "type": "product_card", "settings": { "bg_color": "#BFE6FF", "placeholder_emoji": "🤖", "placeholder_title": "ToddsIQ™ Drawing Robot", "placeholder_desc": "Step-by-step drawing guides — screen-free creative confidence for kids." } },
+        { "type": "product_card", "settings": { "bg_color": "#FFE8F0", "placeholder_emoji": "🚂", "placeholder_title": "3D STEM Magic Track Set", "placeholder_desc": "Build your own train tracks. Engineering thinking starts here." } },
+        { "type": "product_card", "settings": { "bg_color": "#F0EFFD", "placeholder_emoji": "🎨", "placeholder_title": "Drawing Card Bundle", "placeholder_desc": "150 premium drawing cards across animals, scenes, and more." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,89 @@
+{%- comment -%}
+  Product card snippet (Ref A hover overlay style + Ref B soft card).
+  Usage: {% render 'product-card', product: product, show_atc: true, show_rating: true %}
+{%- endcomment -%}
+
+{%- assign card_product = product -%}
+{%- assign card_img = card_product.featured_image -%}
+{%- assign card_variant = card_product.selected_or_first_available_variant -%}
+{%- assign is_sale = false -%}
+{%- if card_variant.compare_at_price > card_variant.price -%}
+  {%- assign is_sale = true -%}
+{%- endif -%}
+
+<article class="product-card reveal" itemscope itemtype="https://schema.org/Product">
+  <a href="{{ card_product.url }}" class="product-card__img-wrap" aria-label="{{ card_product.title | escape }}">
+    <!-- Badges -->
+    <div class="product-card__badges">
+      {%- if is_sale -%}
+        {%- assign saved_pct = card_variant.compare_at_price | minus: card_variant.price | times: 100 | divided_by: card_variant.compare_at_price -%}
+        <span class="badge badge-sale">–{{ saved_pct }}%</span>
+      {%- endif -%}
+      {%- if card_product.tags contains 'new' -%}
+        <span class="badge badge-new">New</span>
+      {%- endif -%}
+      {%- unless card_product.available -%}
+        <span class="badge badge-oos">{{ 'products.product.sold_out' | t }}</span>
+      {%- endunless -%}
+    </div>
+
+    <!-- Product Image -->
+    {%- if card_img -%}
+      {{
+        card_img
+        | image_url: width: 600
+        | image_tag:
+          class: 'product-card__img',
+          loading: 'lazy',
+          width: 600,
+          height: 600,
+          sizes: '(max-width:480px) 100vw, (max-width:900px) 50vw, 25vw',
+          srcset: card_img | image_url: width: 300 | append: ' 300w, ' | append: (card_img | image_url: width: 600) | append: ' 600w',
+          alt: card_img.alt | default: card_product.title | escape,
+          itemprop: 'image'
+      }}
+    {%- else -%}
+      <div class="product-card__img-placeholder" aria-hidden="true">🧸</div>
+    {%- endif -%}
+
+    <!-- Hover overlay (Ref A) -->
+    <div class="product-card__overlay" aria-hidden="true">
+      {%- if show_atc and card_product.available -%}
+        <button
+          class="product-card__overlay-btn"
+          aria-label="{{ 'products.product.add_to_cart' | t }} {{ card_product.title | escape }}"
+          data-atc-variant="{{ card_variant.id }}"
+          onclick="event.preventDefault(); addToCart({{ card_variant.id }}, 1)"
+        >
+          {% render 'icon', name: 'cart', size: 20 %}
+        </button>
+      {%- endif -%}
+      <a
+        href="{{ card_product.url }}"
+        class="product-card__overlay-btn"
+        aria-label="{{ 'products.product.view_product' | t }}"
+      >
+        {% render 'icon', name: 'zoom', size: 20 %}
+      </a>
+    </div>
+  </a>
+
+  <div class="product-card__body">
+    {%- if show_rating -%}
+      <div class="product-card__rating">
+        <span class="product-card__stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <span class="product-card__review-count">({{ card_product.metafields.reviews.rating_count | default: '–' }})</span>
+      </div>
+    {%- endif -%}
+
+    <h3 class="product-card__title" itemprop="name">
+      <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+    </h3>
+
+    <div class="product-card__price-row" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+      <meta itemprop="price" content="{{ card_variant.price | money_without_currency }}">
+      <meta itemprop="priceCurrency" content="{{ cart.currency.iso_code }}">
+      {% render 'price', product: card_product %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,15 @@
+{
+  "name": "404",
+  "sections": {
+    "main": {
+      "type": "main-404"
+    },
+    "trending": {
+      "type": "trending-products"
+    }
+  },
+  "order": [
+    "main",
+    "trending"
+  ]
+}

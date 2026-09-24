@@ -1,0 +1,23 @@
+{%- comment -%}Social icons snippet. Usage: {% render 'social-icons', size: 20 %}{%- endcomment -%}
+{%- assign si_size = size | default: 20 -%}
+
+{%- if settings.social_facebook != blank -%}
+  <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook">
+    {% render 'icon', name: 'facebook', size: si_size %}
+  </a>
+{%- endif -%}
+{%- if settings.social_instagram != blank -%}
+  <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram">
+    {% render 'icon', name: 'instagram', size: si_size %}
+  </a>
+{%- endif -%}
+{%- if settings.social_tiktok != blank -%}
+  <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="TikTok">
+    {% render 'icon', name: 'tiktok', size: si_size %}
+  </a>
+{%- endif -%}
+{%- if settings.social_youtube != blank -%}
+  <a href="{{ settings.social_youtube }}" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube">
+    {% render 'icon', name: 'youtube', size: si_size %}
+  </a>
+{%- endif -%}

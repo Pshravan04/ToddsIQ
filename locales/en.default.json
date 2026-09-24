@@ -1,0 +1,42 @@
+{
+  "general": {
+    "newsletter_form": {
+      "email_placeholder": "Email address",
+      "submit": "Subscribe",
+      "confirmation": "Thanks for subscribing!"
+    },
+    "social": {
+      "links": "Social links"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "quantity": "Quantity"
+    }
+  },
+  "collections": {
+    "general": {
+      "view_all": "View all",
+      "items_with_count": {
+        "one": "1 item",
+        "other": "{{ count }} items"
+      },
+      "no_matches": "No products found"
+    },
+    "sorting": {
+      "title": "Sort by",
+      "featured": "Featured",
+      "best_selling": "Best selling",
+      "price_ascending": "Price, low to high",
+      "price_descending": "Price, high to low"
+    }
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is currently empty.",
+    "shop_now": "Shop now",
+    "checkout": "Checkout"
+  }
+}

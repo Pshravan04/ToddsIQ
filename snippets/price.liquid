@@ -1,0 +1,37 @@
+{%- comment -%}
+  Price snippet.
+  Usage: {% render 'price', product: product %}
+         {% render 'price', variant: variant %}
+  Handles sale price, compare-at, % saved badge.
+{%- endcomment -%}
+
+{%- if variant != blank -%}
+  {%- assign p_price      = variant.price -%}
+  {%- assign p_compare    = variant.compare_at_price -%}
+  {%- assign p_available  = variant.available -%}
+{%- else -%}
+  {%- assign p_price      = product.price -%}
+  {%- assign p_compare    = product.compare_at_price -%}
+  {%- assign p_available  = product.available -%}
+{%- endif -%}
+
+{%- assign is_sale = false -%}
+{%- if p_compare > p_price -%}
+  {%- assign is_sale = true -%}
+{%- endif -%}
+
+<div class="price-wrapper">
+  <span class="price{% if is_sale %} price--sale{% endif %}">
+    {{ p_price | money }}
+  </span>
+
+  {%- if is_sale -%}
+    <s class="price__compare">{{ p_compare | money }}</s>
+    {%- assign saved_pct = p_compare | minus: p_price | times: 100 | divided_by: p_compare -%}
+    <span class="price__badge">–{{ saved_pct }}%</span>
+  {%- endif -%}
+
+  {%- unless p_available -%}
+    <span class="badge badge-oos">{{ 'products.product.sold_out' | t }}</span>
+  {%- endunless -%}
+</div>

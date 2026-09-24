@@ -1,0 +1,58 @@
+{%- if section.settings.show_bar -%}
+<div class="announcement-bar" role="region" aria-label="{{ 'sections.announcement_bar.label' | t }}">
+  <div class="announcement-bar__inner">
+    {%- if section.settings.countdown_enabled -%}
+      <span>⏱</span>
+      <span id="AnnCountdown" class="ann-countdown" aria-live="polite"></span>
+    {%- endif -%}
+    <span>{{ section.settings.text }}</span>
+    {%- if section.settings.link_text != blank -%}
+      <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }} →</a>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "tag": "div",
+  "class": "section-announcement",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "🎉 Limited Offer: 40% OFF + Free Tracked Shipping Today Only!"
+    },
+    {
+      "type": "checkbox",
+      "id": "countdown_enabled",
+      "label": "Show countdown timer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

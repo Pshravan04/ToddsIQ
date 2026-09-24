@@ -1,0 +1,188 @@
+<section class="product-showcase section">
+  <div class="container">
+    <div class="product-showcase__inner">
+
+      <!-- Product Image -->
+      <div class="product-showcase__image reveal">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 700
+            | image_tag:
+              loading: 'lazy',
+              width: 700,
+              height: 525,
+              sizes: '(max-width: 767px) 100vw, 50vw',
+              alt: section.settings.image.alt | default: section.settings.heading | escape
+          }}
+        {%- elsif section.settings.product != blank -%}
+          {%- assign showcase_product = all_products[section.settings.product] -%}
+          {%- if showcase_product.featured_image -%}
+            {{
+              showcase_product.featured_image
+              | image_url: width: 700
+              | image_tag:
+                loading: 'lazy',
+                width: 700,
+                height: 525,
+                alt: showcase_product.featured_image.alt | default: showcase_product.title | escape
+            }}
+          {%- else -%}
+            <div style="background:rgba(255,255,255,0.1);height:400px;display:flex;align-items:center;justify-content:center;font-size:8rem" aria-hidden="true">🤖</div>
+          {%- endif -%}
+        {%- else -%}
+          <div style="background:rgba(255,255,255,0.1);height:400px;display:flex;align-items:center;justify-content:center;font-size:8rem" aria-hidden="true">🤖</div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Content -->
+      <div class="product-showcase__content reveal reveal-delay-2">
+        <div class="section-header" style="text-align:left;margin-bottom:var(--space-6)">
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="section-header__eyebrow" style="color:var(--color-secondary)">{{ section.settings.eyebrow }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="section-header__title" style="color:#fff">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.subheading != blank -%}
+            <p class="section-header__subtitle" style="color:rgba(224,220,239,0.8)">{{ section.settings.subheading }}</p>
+          {%- endif -%}
+        </div>
+
+        <!-- Feature List -->
+        {%- if section.blocks.size > 0 -%}
+          <ul style="display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-8)">
+            {%- for block in section.blocks -%}
+              <li style="display:flex;align-items:center;gap:var(--space-3);color:rgba(224,220,239,0.9);font-size:0.9375rem" {{ block.shopify_attributes }}>
+                <span style="width:32px;height:32px;background:rgba(255,209,102,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem" aria-hidden="true">{{ block.settings.emoji }}</span>
+                {{ block.settings.text }}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        <!-- Price & CTA -->
+        {%- if section.settings.product != blank -%}
+          {%- assign sp = all_products[section.settings.product] -%}
+          {%- if sp != blank -%}
+            <div style="margin-bottom:var(--space-5)">
+              {%- assign sv = sp.selected_or_first_available_variant -%}
+              {%- if sv.compare_at_price > sv.price -%}
+                <p style="color:rgba(224,220,239,0.6);text-decoration:line-through;font-size:1.125rem">{{ sv.compare_at_price | money }}</p>
+              {%- endif -%}
+              <p style="font-family:var(--font-heading);font-size:2rem;font-weight:900;color:var(--color-secondary)">{{ sv.price | money }}</p>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-3)">
+          {%- if section.settings.cta_text != blank -%}
+            <a href="{{ section.settings.cta_url }}" class="btn btn-secondary btn-lg">
+              {{ section.settings.cta_text }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.secondary_cta_text != blank -%}
+            <a href="{{ section.settings.secondary_cta_url }}" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.4);color:#fff">
+              {{ section.settings.secondary_cta_text }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div><!-- /.product-showcase__inner -->
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "tag": "section",
+  "class": "section-product-showcase",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product to showcase",
+      "info": "If set, displays product image and live price."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Custom image (overrides product image)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "⭐ #1 Kids' Drawing Toy"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "ToddsIQ™ Drawing Robot Bundle"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Everything your child needs to start drawing confidently — right out of the box."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Primary CTA text",
+      "default": "Shop Now — Get 40% Off"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Primary CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Secondary CTA text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary CTA URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "Emoji",
+          "default": "✅"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature text",
+          "default": "1× ToddsIQ™ Drawing Robot with step-by-step voice guidance"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase",
+      "blocks": [
+        { "type": "feature", "settings": { "emoji": "🤖", "text": "1× ToddsIQ™ Drawing Robot with step-by-step guidance" } },
+        { "type": "feature", "settings": { "emoji": "🃏", "text": "150 Step-by-Step Drawing Cards (animals, vehicles & more)" } },
+        { "type": "feature", "settings": { "emoji": "🖊️", "text": "2× Washable, kid-safe markers" } },
+        { "type": "feature", "settings": { "emoji": "🔌", "text": "1× USB-C Charging Cable" } },
+        { "type": "feature", "settings": { "emoji": "📵", "text": "100% Screen-Free — no app required" } },
+        { "type": "feature", "settings": { "emoji": "🔋", "text": "Rechargeable & portable — perfect for travel" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

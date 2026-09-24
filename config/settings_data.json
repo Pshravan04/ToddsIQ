@@ -1,0 +1,15 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "colors": {
+        "color_primary": "#F15179",
+        "color_primary_hover": "#D93D64",
+        "color_secondary": "#6C72F0",
+        "color_bg": "#FFFFFF",
+        "color_text": "#1E1E2C",
+        "color_border": "#E2E8F0"
+      }
+    }
+  }
+}

@@ -1,0 +1,223 @@
+<!-- ── Top Bar (Ref A pill bar: socials, email, login, cart) ── -->
+{%- if section.settings.show_top_bar -%}
+<div class="top-bar">
+  <div class="top-bar__inner">
+    <!-- Left: social links -->
+    <div class="top-bar__left">
+      {%- if settings.social_facebook != blank -%}
+        <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" class="top-bar__link" aria-label="Facebook">{% render 'icon', name: 'facebook', size: 14 %}</a>
+      {%- endif -%}
+      {%- if settings.social_instagram != blank -%}
+        <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" class="top-bar__link" aria-label="Instagram">{% render 'icon', name: 'instagram', size: 14 %}</a>
+      {%- endif -%}
+      {%- if settings.social_tiktok != blank -%}
+        <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" class="top-bar__link" aria-label="TikTok">{% render 'icon', name: 'tiktok', size: 14 %}</a>
+      {%- endif -%}
+      {%- if section.settings.support_email != blank -%}
+        <span class="top-bar__contact">
+          {% render 'icon', name: 'mail', size: 13 %}
+          <a href="mailto:{{ section.settings.support_email }}" class="top-bar__link">{{ section.settings.support_email }}</a>
+        </span>
+      {%- endif -%}
+    </div>
+
+    <!-- Center: promo text -->
+    {%- if section.settings.top_bar_text != blank -%}
+      <span style="font-size:.75rem;font-weight:700;color:var(--color-text-muted)">{{ section.settings.top_bar_text }}</span>
+    {%- endif -%}
+
+    <!-- Right: account + cart count -->
+    <div class="top-bar__right">
+      {%- if shop.customer_accounts_enabled -%}
+        {%- if customer -%}
+          <a href="/account" class="top-bar__link">{% render 'icon', name: 'shield', size: 14 %} {{ customer.first_name }}</a>
+          <a href="/account/logout" class="top-bar__link">{{ 'customer.log_out' | t }}</a>
+        {%- else -%}
+          <a href="/account/login" class="top-bar__link">{{ 'customer.log_in' | t }}</a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+<!-- ── Main Header ─────────────────────────────────────────── -->
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+
+    <!-- Mobile menu button -->
+    <button
+      id="MobileMenuBtn"
+      class="mobile-menu-btn header-icon-btn"
+      aria-label="{{ 'sections.header.open_menu' | t }}"
+      aria-expanded="false"
+      aria-controls="MobileMenuDrawer"
+    >
+      {% render 'icon', name: 'menu', size: 24 %}
+    </button>
+
+    <!-- Logo -->
+    <a href="/" class="site-header__logo" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo != blank -%}
+        {{
+          section.settings.logo
+          | image_url: width: 280
+          | image_tag:
+            width: section.settings.logo_width,
+            height: 'auto',
+            loading: 'eager',
+            alt: shop.name
+        }}
+      {%- else -%}
+        <span class="site-header__logo-text">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="site-nav" aria-label="{{ 'sections.header.menu' | t }}">
+      {%- for link in section.settings.menu.links -%}
+        <a
+          href="{{ link.url }}"
+          class="site-nav__link{% if link.active %} site-nav__link--active{% endif %}"
+          {% if link.active %}aria-current="page"{% endif %}
+        >
+          {{ link.title }}
+        </a>
+      {%- endfor -%}
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="site-header__actions">
+      {%- if section.settings.show_search -%}
+        <a href="/search" class="header-icon-btn" aria-label="{{ 'general.search.search' | t }}">
+          {% render 'icon', name: 'search', size: 20 %}
+        </a>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="/account" class="header-icon-btn" aria-label="{{ 'customer.account.title' | t }}">
+          {% render 'icon', name: 'shield', size: 20 %}
+        </a>
+      {%- endif -%}
+
+      <button
+        class="header-icon-btn"
+        data-cart-open
+        aria-label="{{ 'sections.cart.title' | t }} ({{ cart.item_count }})"
+      >
+        {% render 'icon', name: 'cart', size: 20 %}
+        <span
+          class="cart-count-badge"
+          data-cart-count
+          aria-live="polite"
+          {% if cart.item_count == 0 %}style="display:none"{% endif %}
+        >
+          {{ cart.item_count }}
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Mobile Drawer ───────────────────────────────────────── -->
+<nav
+  id="MobileMenuDrawer"
+  class="mobile-drawer"
+  aria-label="{{ 'sections.header.menu' | t }}"
+  aria-hidden="true"
+>
+  <div class="mobile-drawer__header">
+    {%- if section.settings.logo != blank -%}
+      {{
+        section.settings.logo
+        | image_url: width: 200
+        | image_tag: width: 120, height: 'auto', alt: shop.name
+      }}
+    {%- else -%}
+      <span class="site-header__logo-text" style="font-size:1.25rem">{{ shop.name }}</span>
+    {%- endif -%}
+    <button id="MobileMenuClose" class="header-icon-btn" aria-label="{{ 'accessibility.close' | t }}">
+      {% render 'icon', name: 'close', size: 22 %}
+    </button>
+  </div>
+
+  <div class="mobile-drawer__nav">
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}" class="mobile-drawer__link" {% if link.active %}aria-current="page"{% endif %}>
+        {{ link.title }}
+      </a>
+    {%- endfor -%}
+  </div>
+
+  <div class="mobile-drawer__footer">
+    <a href="/cart" class="btn btn-outline btn-full" style="margin-bottom:.75rem">
+      {% render 'icon', name: 'cart', size: 18 %}
+      {{ 'sections.cart.title' | t }} ({{ cart.item_count }})
+    </a>
+    {%- if section.settings.support_email != blank -%}
+      <p style="font-size:.875rem;text-align:center;color:var(--color-text-muted)">
+        {% render 'icon', name: 'mail', size: 14 %}
+        {{ section.settings.support_email }}
+      </p>
+    {%- endif -%}
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header-wrap",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 80,
+      "max": 280,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo width",
+      "default": 150
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_top_bar",
+      "label": "Show top bar (socials, email)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "top_bar_text",
+      "label": "Top bar centre text",
+      "default": "Free tracked shipping on all orders"
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Support email",
+      "default": "Support@toddsiq.com"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

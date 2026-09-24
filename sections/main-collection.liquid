@@ -1,0 +1,88 @@
+<section class="section" style="padding-top:var(--space-6)">
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="collection-header">
+      <div>
+        <h1 class="display-sm" style="margin-bottom:.25rem">{{ collection.title }}</h1>
+        <p class="collection-header__info">{{ collection.products_count }} {{ 'collections.general.items_with_count' | t: count: collection.products_count | remove: collection.products_count | strip }}</p>
+      </div>
+      <div>
+        <select class="sort-select" aria-label="{{ 'collections.sorting.title' | t }}">
+          <option value="manual">{{ 'collections.sorting.featured' | t }}</option>
+          <option value="best-selling">{{ 'collections.sorting.best_selling' | t }}</option>
+          <option value="price-ascending">{{ 'collections.sorting.price_ascending' | t }}</option>
+          <option value="price-descending">{{ 'collections.sorting.price_descending' | t }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Layout -->
+    <div class="collection-layout{% unless section.settings.show_sidebar %} collection-layout--no-sidebar{% endunless %}">
+      
+      <!-- Sidebar Filters -->
+      {%- if section.settings.show_sidebar -%}
+        <aside class="collection-sidebar">
+          <div class="sidebar-section">
+            <h3 class="sidebar-section__title">Search</h3>
+            <form action="/search" class="sidebar-search">
+              <input type="hidden" name="type" value="product">
+              <input type="text" name="q" class="sidebar-search__input" placeholder="Search products...">
+              <button type="submit" class="sidebar-search__btn" aria-label="Search">{% render 'icon', name: 'search', size: 16 %}</button>
+            </form>
+          </div>
+
+          <div class="sidebar-section">
+            <h3 class="sidebar-section__title">Categories</h3>
+            <div style="display:flex;flex-wrap:wrap">
+              <a href="/collections/all" class="filter-tag{% if collection.handle == 'all' %} is-active{% endif %}">All</a>
+              {%- for coll in collections -%}
+                {%- if coll.handle != 'all' -%}
+                  <a href="{{ coll.url }}" class="filter-tag{% if collection.handle == coll.handle %} is-active{% endif %}">{{ coll.title }}</a>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </aside>
+      {%- endif -%}
+
+      <!-- Main Grid -->
+      <div>
+        {%- if collection.products_count == 0 -%}
+          <div class="text-center" style="padding:var(--space-12) 0">
+            <p style="font-size:3rem;margin-bottom:var(--space-4)">📭</p>
+            <h2 style="font-family:var(--font-heading);font-weight:800;margin-bottom:.5rem">{{ 'collections.general.no_matches' | t }}</h2>
+          </div>
+        {%- else -%}
+          <div class="products-grid{% if section.settings.show_sidebar %} products-grid--3{% endif %}" style="{% if section.settings.show_sidebar %}grid-template-columns:repeat(3,1fr){% endif %}">
+            {%- for product in collection.products -%}
+              {% render 'product-card', product: product, show_atc: true, show_rating: true %}
+            {%- endfor -%}
+          </div>
+
+          <!-- Pagination (simplified for brevity) -->
+          {%- if paginate.pages > 1 -%}
+            <div style="margin-top:var(--space-10);text-align:center">
+              {{ paginate | default_pagination: next: 'Next →', previous: '← Prev' }}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_sidebar",
+      "label": "Show filter sidebar",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

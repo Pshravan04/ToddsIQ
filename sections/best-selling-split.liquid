@@ -1,0 +1,157 @@
+<section class="section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="bss-grid">
+      <!-- ── Image 2×2 grid ───────────────────────────── -->
+      <div class="bss-img-grid reveal">
+        {%- for i in (1..4) -%}
+          {%- assign img_key = 'image_' | append: i -%}
+          {%- assign clr_key = 'tile_color_' | append: i -%}
+          {%- assign img = section.settings[img_key] -%}
+          <div class="bss-img-tile" style="background:{{ section.settings[clr_key] | default: 'var(--color-periwinkle-lt)' }}">
+            {%- if img != blank -%}
+              {{
+                img
+                | image_url: width: 600
+                | image_tag:
+                  loading: 'lazy',
+                  width: 300, height: 300,
+                  style: 'width:100%;height:100%;object-fit:cover',
+                  alt: img.alt | default: section.settings.title | escape
+              }}
+            {%- else -%}
+              <div class="bss-img-placeholder">{{ section.settings['placeholder_emoji_' | append: i] | default: '🧸' }}</div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- ── Content ─────────────────────────────────── -->
+      <div class="feature-split__content reveal reveal-d2">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.stat_value != blank -%}
+          <p class="bss-content__stat">{{ section.settings.stat_value }}</p>
+          <p class="bss-content__stat-label">{{ section.settings.stat_label }}</p>
+        {%- endif -%}
+
+        <h2 class="display-md" style="margin-bottom:.75rem">{{ section.settings.title }}</h2>
+        <p style="color:var(--color-text-muted);line-height:1.8;margin-bottom:2rem">{{ section.settings.text }}</p>
+
+        {%- if section.settings.btn_text != blank -%}
+          <a href="{{ section.settings.btn_url }}" class="btn btn-primary btn-lg">
+            {{ section.settings.btn_text }}
+            {% render 'icon', name: 'arrow-right', size: 18 %}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Best-Selling Split",
+  "tag": "section",
+  "class": "section-bss",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F4F8FF"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Our Best Seller"
+    },
+    {
+      "type": "text",
+      "id": "stat_value",
+      "label": "Big stat number",
+      "default": "10K+"
+    },
+    {
+      "type": "text",
+      "id": "stat_label",
+      "label": "Stat label",
+      "default": "Happy families worldwide"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "The Drawing Robot Every Parent Is Buying"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "ToddsIQ™ Drawing Robot ships as a complete bundle: 1 robot, 150 drawing cards, 2 markers, and a USB charging cable. Everything your child needs to start creating right away."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "Shop the Drawing Robot"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "image_picker", "id": "image_1", "label": "Tile image 1"
+    },
+    {
+      "type": "color", "id": "tile_color_1", "label": "Tile 1 background", "default": "#BFE6FF"
+    },
+    {
+      "type": "text", "id": "placeholder_emoji_1", "label": "Tile 1 placeholder emoji", "default": "🤖"
+    },
+    {
+      "type": "image_picker", "id": "image_2", "label": "Tile image 2"
+    },
+    {
+      "type": "color", "id": "tile_color_2", "label": "Tile 2 background", "default": "#FFE8F0"
+    },
+    {
+      "type": "text", "id": "placeholder_emoji_2", "label": "Tile 2 placeholder emoji", "default": "🎨"
+    },
+    {
+      "type": "image_picker", "id": "image_3", "label": "Tile image 3"
+    },
+    {
+      "type": "color", "id": "tile_color_3", "label": "Tile 3 background", "default": "#FFF0E0"
+    },
+    {
+      "type": "text", "id": "placeholder_emoji_3", "label": "Tile 3 placeholder emoji", "default": "✏️"
+    },
+    {
+      "type": "image_picker", "id": "image_4", "label": "Tile image 4"
+    },
+    {
+      "type": "color", "id": "tile_color_4", "label": "Tile 4 background", "default": "#F0EFFD"
+    },
+    {
+      "type": "text", "id": "placeholder_emoji_4", "label": "Tile 4 placeholder emoji", "default": "⭐"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Best-Selling Split",
+      "settings": {
+        "eyebrow": "Our Best Seller",
+        "stat_value": "10K+",
+        "stat_label": "Happy families worldwide",
+        "title": "The Drawing Robot Every Parent Is Buying",
+        "text": "ToddsIQ™ Drawing Robot ships as a complete bundle: 1 robot, 150 drawing cards, 2 markers, and a USB charging cable. Everything your child needs to start creating right away.",
+        "btn_text": "Shop the Drawing Robot"
+      }
+    }
+  ]
+}
+{% endschema %}

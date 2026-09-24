@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToddsIQ™ — New Design Preview</title>
+  
+  <!-- Fonts (Ref B soft style + Ref A playfulness) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Link to the actual generated theme CSS -->
+  <link rel="stylesheet" href="./assets/theme.css">
+  
+  <style>
+    /* A little extra preview specific styling to ensure it looks right outside Shopify */
+    body {
+      background-color: var(--color-bg);
+      font-family: var(--font-body);
+      color: var(--color-text);
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar (Pill style Ref A) -->
+  <div style="padding: 1rem 1rem 0;">
+    <div class="announcement-pill text-center" style="background:var(--color-primary); color:#fff; border-radius:99px; padding:0.5rem 1rem; font-weight:700; font-size:0.875rem; max-width: 1200px; margin: 0 auto;">
+      🎉 40% OFF + FREE Tracked Shipping — Ends Today! <a href="#" style="text-decoration:underline; margin-left:0.5rem">Shop Now</a>
+    </div>
+  </div>
+
+  <!-- Header (Ref A - Floating Pill style) -->
+  <header style="padding: 1rem; position: sticky; top: 0; z-index: 200;">
+    <div style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 99px; padding: 0.75rem 2rem; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+      
+      <!-- Left Menu -->
+      <nav style="display:flex; gap:1.5rem; font-weight:600; font-size:0.9375rem;">
+        <a href="#" style="color:var(--color-text);">Shop</a>
+        <a href="#" style="color:var(--color-text);">How it Works</a>
+        <a href="#" style="color:var(--color-text);">Reviews</a>
+      </nav>
+
+      <!-- Center Logo -->
+      <div style="font-size: 1.5rem; font-weight: 800; color: var(--color-primary); position: absolute; left: 50%; transform: translateX(-50%);">
+        ToddsIQ™
+      </div>
+
+      <!-- Right Actions -->
+      <div style="display:flex; gap:1rem; align-items: center;">
+        <a href="#" style="color:var(--color-text); font-weight:600; display:flex; align-items:center; gap:0.25rem;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+        <a href="#" style="color:var(--color-text); font-weight:600; display:flex; align-items:center; gap:0.25rem;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span style="background:var(--color-primary); color:white; border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center; font-size:0.75rem;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section style="position:relative; overflow:hidden; padding: 4rem 1rem 8rem; text-align: center;">
+    <div style="max-width: 800px; margin: 0 auto; position: relative; z-index: 10;">
+      <span style="display:inline-block; background:var(--color-yellow); color:#fff; font-weight:800; padding:0.25rem 1rem; border-radius:99px; text-transform:uppercase; font-size:0.875rem; margin-bottom:1rem; letter-spacing:0.05em;">New Arrival</span>
+      <h1 style="font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; color:var(--color-text);">
+        Meet the Robot That <span style="color:var(--color-primary);">Teaches Kids</span> to Draw.
+      </h1>
+      <p style="font-size: 1.25rem; color: var(--color-text-muted); margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+        Screen-free, interactive, and completely frustration-free. Unlock their creative confidence today.
+      </p>
+      
+      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+        <a href="#" class="btn btn-primary btn-lg" style="box-shadow:0 8px 20px rgba(241,81,121,0.3); transform:translateY(0); transition:transform 0.2s;">
+          Shop the Robot <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </a>
+        <a href="#" class="btn btn-outline btn-lg" style="background:#fff;">
+          See How it Works
+        </a>
+      </div>
+
+      <!-- Trust under buttons -->
+      <div style="display:flex; justify-content:center; gap:1.5rem; margin-top:2rem; font-weight:600; font-size:0.875rem; color:var(--color-text-muted);">
+        <span style="display:flex;align-items:center;gap:0.25rem;"><span style="color:var(--color-primary)">✓</span> 30-Day Money-Back</span>
+        <span style="display:flex;align-items:center;gap:0.25rem;"><span style="color:var(--color-primary)">✓</span> Safe for Ages 3+</span>
+      </div>
+    </div>
+
+    <!-- Background Decorative Elements -->
+    <div style="position:absolute; top: -10%; left: -5%; width: 40vw; height: 40vw; background: radial-gradient(circle, var(--color-sky-lt) 0%, transparent 70%); z-index: 1;"></div>
+    <div style="position:absolute; bottom: -20%; right: -10%; width: 50vw; height: 50vw; background: radial-gradient(circle, var(--color-pink-lt) 0%, transparent 70%); z-index: 1;"></div>
+  </section>
+
+  <!-- Product Image Showcase (Ref B Tilted Cards) -->
+  <section style="background: #fff; padding: 6rem 1rem; position: relative;">
+    
+    <!-- Cloud top divider -->
+    <svg style="position:absolute; top:-1px; left:0; width:100%; height:auto;" viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 48H1440V40.2647C1388.94 4.54228 1324.96 -8.11822 1265.41 11.233C1217.47 26.8123 1172.93 50.8193 1121.2 50.8193C1069.47 50.8193 1024.93 26.8123 976.985 11.233C917.439 -8.11822 853.456 4.54228 802.404 40.2647C751.352 75.9871 688.648 75.9871 637.596 40.2647C586.544 4.54228 522.561 -8.11822 463.015 11.233C415.067 26.8123 370.531 50.8193 318.798 50.8193C267.065 50.8193 222.529 26.8123 174.581 11.233C115.035 -8.11822 51.0526 4.54228 0 40.2647V48Z" fill="#fff"/></svg>
+
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 4rem;">
+        <span style="font-weight:700; color:var(--color-periwinkle); text-transform:uppercase; letter-spacing:0.05em; font-size:0.875rem;">Shop By Product</span>
+        <h2 style="font-size: 2.5rem; font-weight:800; margin-top:0.5rem;">Trending Right Now</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        
+        <!-- Card 1 -->
+        <a href="#" style="display:block; text-decoration:none; color:inherit; group">
+          <div style="position:relative; aspect-ratio:1/1; border-radius: var(--radius-xl); overflow:hidden; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:center;">
+            <div style="position:absolute; inset:0; background:var(--color-sky-lt); transform: skewY(-3deg) scale(1.1); z-index:1;"></div>
+            <div style="font-size: 6rem; position:relative; z-index:2; transition:transform 0.3s; transform:translateY(0);">🤖</div>
+            <div style="position:absolute; bottom:1rem; right:1rem; background:#fff; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:3; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </div>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">ToddsIQ™ Drawing Robot</h3>
+          <p style="color:var(--color-text-muted); line-height:1.5;">Step-by-step drawing guides — screen-free creative confidence.</p>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="#" style="display:block; text-decoration:none; color:inherit; group">
+          <div style="position:relative; aspect-ratio:1/1; border-radius: var(--radius-xl); overflow:hidden; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:center;">
+            <div style="position:absolute; inset:0; background:var(--color-pink-lt); transform: skewY(2deg) scale(1.1); z-index:1;"></div>
+            <div style="font-size: 6rem; position:relative; z-index:2; transition:transform 0.3s; transform:translateY(0);">🚂</div>
+            <div style="position:absolute; bottom:1rem; right:1rem; background:#fff; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:3; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </div>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">3D STEM Magic Track</h3>
+          <p style="color:var(--color-text-muted); line-height:1.5;">Build your own train tracks. Engineering thinking starts here.</p>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#" style="display:block; text-decoration:none; color:inherit; group">
+          <div style="position:relative; aspect-ratio:1/1; border-radius: var(--radius-xl); overflow:hidden; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:center;">
+            <div style="position:absolute; inset:0; background:var(--color-periwinkle-lt); transform: skewY(-2deg) scale(1.1); z-index:1;"></div>
+            <div style="font-size: 6rem; position:relative; z-index:2; transition:transform 0.3s; transform:translateY(0);">🎨</div>
+            <div style="position:absolute; bottom:1rem; right:1rem; background:#fff; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:3; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </div>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">Drawing Card Bundle</h3>
+          <p style="color:var(--color-text-muted); line-height:1.5;">150 premium drawing cards across animals, scenes, and more.</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- JS to handle simple interactions -->
+  <script src="./assets/theme.js"></script>
+</body>
+</html>

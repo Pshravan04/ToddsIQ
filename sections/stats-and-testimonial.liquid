@@ -1,0 +1,152 @@
+<section class="section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;flex-wrap:wrap">
+
+      <!-- Stats bar (Ref B periwinkle pill) -->
+      <div class="stats-bar reveal">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stat' -%}
+            <div class="stat-item" {{ block.shopify_attributes }}>
+              <p class="stat-item__label">{{ block.settings.label }}</p>
+              <p class="stat-item__value">{{ block.settings.value }}</p>
+            </div>
+            {%- unless forloop.last -%}
+              <div class="stat-divider" aria-hidden="true"></div>
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- Testimonial card (Ref B) -->
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'testimonial' -%}
+          <div class="testimonial-card reveal reveal-d2" {{ block.shopify_attributes }}>
+            <div class="testimonial-card__avatar" aria-hidden="true">
+              {%- if block.settings.avatar != blank -%}
+                {{
+                  block.settings.avatar
+                  | image_url: width: 104
+                  | image_tag:
+                    loading: 'lazy',
+                    width: 52, height: 52,
+                    style: 'border-radius:50%;object-fit:cover'
+                }}
+              {%- else -%}
+                {{ block.settings.name | slice: 0 }}
+              {%- endif -%}
+            </div>
+            <div>
+              <p class="testimonial-card__title" style="font-family:var(--font-heading);font-weight:800;font-size:.875rem;margin-bottom:.25rem">{{ block.settings.title }}</p>
+              <div class="testimonial-card__stars" aria-label="{{ block.settings.rating }} out of 5">
+                {%- for i in (1..block.settings.rating) -%}★{%- endfor -%}
+              </div>
+              <p class="testimonial-card__text">"{{ block.settings.text }}"</p>
+              <p class="testimonial-card__author">— {{ block.settings.name }}{%- if block.settings.verified -%} <span style="color:var(--color-periwinkle);font-size:.75rem">✓ Verified</span>{%- endif -%}</p>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stats + Testimonial",
+  "tag": "section",
+  "class": "section-stats",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F4F8FF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Drawing Cards"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "150"
+        }
+      ]
+    },
+    {
+      "type": "testimonial",
+      "name": "Testimonial Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Reviewer avatar"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review title",
+          "default": "Our Testimonial"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review text",
+          "default": "PLACEHOLDER — Replace with a verified customer review. My daughter draws every single day now!"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Reviewer name",
+          "default": "Sarah M."
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified purchase",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stats + Testimonial",
+      "blocks": [
+        { "type": "stat", "settings": { "label": "Drawing Cards",      "value": "150"   } },
+        { "type": "stat", "settings": { "label": "Min. Age",           "value": "3+"    } },
+        { "type": "stat", "settings": { "label": "Screen-Free",        "value": "100%"  } },
+        { "type": "stat", "settings": { "label": "Happy Families",     "value": "10K+"  } },
+        {
+          "type": "testimonial",
+          "settings": {
+            "title": "Our Testimonial",
+            "rating": 5,
+            "text": "PLACEHOLDER — Replace with a verified customer review. My daughter draws every single day now!",
+            "name": "Sarah M.",
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

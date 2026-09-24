@@ -1,0 +1,107 @@
+<section class="section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="section-header section-header--center text-center reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="section-header__title display-md">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="steps-wrapper">
+      {%- assign step_count = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          {%- assign step_count = step_count | plus: 1 -%}
+          <!-- Step Card -->
+          <div class="step-card reveal reveal-d{{ step_count }}" {{ block.shopify_attributes }}>
+            <div class="step-card__number">{{ step_count }}</div>
+            <div class="step-card__icon" aria-hidden="true">{{ block.settings.icon_emoji }}</div>
+            <h3 class="step-card__title">{{ block.settings.title }}</h3>
+            <p class="step-card__desc">{{ block.settings.desc }}</p>
+          </div>
+
+          <!-- Connector (except for last block) -->
+          {%- if forloop.last == false -%}
+            <div class="step-connector reveal reveal-d{{ step_count }}" aria-hidden="true">
+              {% render 'icon', name: 'arrow-right', size: 32 %}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How It Works",
+  "tag": "section",
+  "class": "section-how-it-works",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Simple Process"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "3 Steps to Creative Confidence"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "The ToddsIQ™ drawing robot is ready to go straight out of the box."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon_emoji",
+          "label": "Icon emoji",
+          "default": "🔋"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Turn it on"
+        },
+        {
+          "type": "textarea",
+          "id": "desc",
+          "label": "Description",
+          "default": "Fully rechargeable via USB. No batteries needed."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How It Works",
+      "blocks": [
+        { "type": "step", "settings": { "icon_emoji": "🔋", "title": "Turn it on", "desc": "Fully rechargeable via USB. Just press the power button and it's ready to go." } },
+        { "type": "step", "settings": { "icon_emoji": "🃏", "title": "Scan a Card", "desc": "Let your child pick from 150 different drawing cards and scan the QR code to start." } },
+        { "type": "step", "settings": { "icon_emoji": "✏️", "title": "Draw Together", "desc": "The robot draws step-by-step, patiently guiding your child to trace and color." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,85 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <!-- Brand & Newsletter -->
+      <div class="footer__brand-col">
+        <a href="/" class="footer__logo">ToddsIQ™</a>
+        <p class="footer__desc">{{ section.settings.text }}</p>
+        {% render 'social-icons', class: 'footer__socials' %}
+      </div>
+
+      <!-- Links Blocks -->
+      <div class="footer__links-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link_list' -%}
+            <div class="footer__links-col">
+              <h4 class="footer__title">{{ block.settings.title }}</h4>
+              <ul class="footer__menu">
+                {%- for link in linklists[block.settings.menu].links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- else -%}
+                  <!-- Fallback links if no menu assigned -->
+                  <li><a href="#">Example Link 1</a></li>
+                  <li><a href="#">Example Link 2</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copyright">
+        &copy; {{ 'now' | date: "%Y" }} ToddsIQ™. All rights reserved.
+      </div>
+      <div>
+        {% render 'payment-icons' %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Brand description",
+      "default": "Inspiring creativity and building confidence in children worldwide. 100% screen-free fun."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        { "type": "link_list", "settings": { "title": "Shop" } },
+        { "type": "link_list", "settings": { "title": "Support" } },
+        { "type": "link_list", "settings": { "title": "Company" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

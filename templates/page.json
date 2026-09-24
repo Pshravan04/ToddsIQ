@@ -1,0 +1,15 @@
+{
+  "name": "Page",
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "helpdesk": {
+      "type": "helpdesk-banner"
+    }
+  },
+  "order": [
+    "main",
+    "helpdesk"
+  ]
+}

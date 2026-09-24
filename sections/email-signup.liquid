@@ -1,0 +1,106 @@
+<section class="email-signup section">
+  <div class="container" style="max-width:640px">
+    <div class="text-center reveal">
+      {%- if section.settings.emoji != blank -%}
+        <span style="font-size:3.5rem;display:block;margin-bottom:var(--space-4)" aria-hidden="true">{{ section.settings.emoji }}</span>
+      {%- endif -%}
+      <h2 class="section-header__title" style="margin-bottom:var(--space-3)">{{ section.settings.heading }}</h2>
+      <p class="section-header__subtitle">{{ section.settings.subheading }}</p>
+
+      <!-- Signup Form -->
+      <form
+        action="/contact#contact_form"
+        method="post"
+        accept-charset="UTF-8"
+        class="signup-form"
+        data-signup-form
+        aria-label="Email signup form"
+      >
+        <input type="hidden" name="form_type" value="customer">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="contact[tags]" value="newsletter">
+
+        <label for="SignupEmail-{{ section.id }}" class="sr-only">{{ 'email_signup.placeholder' | t }}</label>
+        <input
+          type="email"
+          name="contact[email]"
+          id="SignupEmail-{{ section.id }}"
+          class="signup-input"
+          placeholder="{{ section.settings.placeholder }}"
+          required
+          autocomplete="email"
+          aria-required="true"
+        >
+        <button type="submit" class="btn btn-primary">
+          {{ section.settings.button_text }}
+        </button>
+      </form>
+
+      <!-- Success message (hidden, shown by JS) -->
+      <div class="signup-success" role="alert" aria-live="polite">
+        {{ section.settings.success_message }}
+      </div>
+
+      {%- if section.settings.disclaimer != blank -%}
+        <p class="signup-disclaimer text-center">{{ section.settings.disclaimer }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Email Signup",
+  "tag": "section",
+  "class": "section-email-signup",
+  "settings": [
+    {
+      "type": "text",
+      "id": "emoji",
+      "label": "Section emoji",
+      "default": "🎨"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get 10% Off Your First Order"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Join our community of creative families. Plus get drawing tips, new card drops, and exclusive deals."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Claim My 10% Off"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "🎉 You're in! Check your inbox for your discount code."
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer text",
+      "default": "No spam, ever. Unsubscribe any time."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Email Signup"
+    }
+  ]
+}
+{% endschema %}

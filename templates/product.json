@@ -1,0 +1,27 @@
+{
+  "name": "Product",
+  "sections": {
+    "main": {
+      "type": "main-product"
+    },
+    "features": {
+      "type": "feature-cards"
+    },
+    "reviews": {
+      "type": "reviews"
+    },
+    "related": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "You May Also Like",
+        "subtitle": "Recommended for you."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "features",
+    "reviews",
+    "related"
+  ]
+}

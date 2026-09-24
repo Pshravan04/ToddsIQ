@@ -1,0 +1,67 @@
+<div class="trust-marquee" aria-hidden="true" role="presentation">
+  <div class="marquee-track">
+    {%- comment -%}Duplicate items for seamless loop{%- endcomment -%}
+    {%- for block in section.blocks -%}
+      <span class="marquee-item">
+        {%- if block.settings.emoji != blank -%}
+          <span aria-hidden="true">{{ block.settings.emoji }}</span>
+        {%- endif -%}
+        {{ block.settings.text }}
+      </span>
+      <span class="marquee-divider" aria-hidden="true">✦</span>
+    {%- endfor -%}
+    {%- comment -%}Duplicate set for seamless infinite scroll{%- endcomment -%}
+    {%- for block in section.blocks -%}
+      <span class="marquee-item">
+        {%- if block.settings.emoji != blank -%}
+          <span aria-hidden="true">{{ block.settings.emoji }}</span>
+        {%- endif -%}
+        {{ block.settings.text }}
+      </span>
+      <span class="marquee-divider" aria-hidden="true">✦</span>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust Marquee",
+  "tag": "section",
+  "class": "section-trust-marquee",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Marquee Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "Emoji",
+          "default": "🎨"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Screen-Free Creativity"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Marquee",
+      "blocks": [
+        { "type": "item", "settings": { "emoji": "🎨", "text": "Screen-Free Creativity" } },
+        { "type": "item", "settings": { "emoji": "✅", "text": "Ages 3 & Up" } },
+        { "type": "item", "settings": { "emoji": "🔋", "text": "Rechargeable & Portable" } },
+        { "type": "item", "settings": { "emoji": "📦", "text": "150 Drawing Cards Included" } },
+        { "type": "item", "settings": { "emoji": "🚚", "text": "Free Tracked Shipping" } },
+        { "type": "item", "settings": { "emoji": "💪", "text": "Builds Drawing Confidence" } },
+        { "type": "item", "settings": { "emoji": "⭐", "text": "Loved by 10,000+ Families" } },
+        { "type": "item", "settings": { "emoji": "🎁", "text": "Perfect Gift Idea" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

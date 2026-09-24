@@ -1,0 +1,288 @@
+<section
+  class="hero-slider"
+  id="HeroSlider"
+  aria-label="{{ section.settings.slider_label | default: 'Hero banner' }}"
+  role="region"
+>
+  <!-- Decorative background blobs -->
+  <div class="hero-deco hero-deco-1" aria-hidden="true"></div>
+  <div class="hero-deco hero-deco-2" aria-hidden="true"></div>
+  <div class="hero-deco hero-deco-3" aria-hidden="true"></div>
+
+  <div class="container" style="width:100%">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'slide' -%}
+        <div
+          class="hero-slide"
+          {{ block.shopify_attributes }}
+          {% if forloop.first %}aria-hidden="false"{% else %}hidden aria-hidden="true"{% endif %}
+        >
+          <!-- ── Content ─────────────────────────────────── -->
+          <div class="hero-slide__content">
+            {%- if block.settings.badge != blank -%}
+              <div class="hero-slide__badge">
+                <span class="badge badge-offer">{{ block.settings.badge }}</span>
+              </div>
+            {%- endif -%}
+
+            {%- if block.settings.title != blank -%}
+              <h1 class="hero-slide__title">
+                {%- assign parts = block.settings.title | split: '|' -%}
+                {%- if parts.size > 1 -%}
+                  {{ parts[0] }}<mark>{{ parts[1] }}</mark>{{ parts[2] }}
+                {%- else -%}
+                  {{ block.settings.title }}
+                {%- endif -%}
+              </h1>
+            {%- endif -%}
+
+            {%- if block.settings.price_line != blank -%}
+              <p class="hero-slide__price">{{ block.settings.price_line }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.desc != blank -%}
+              <p class="hero-slide__desc">{{ block.settings.desc }}</p>
+            {%- endif -%}
+
+            <div class="hero-slide__actions">
+              {%- if block.settings.btn_primary_text != blank -%}
+                <a href="{{ block.settings.btn_primary_url }}" class="btn btn-dark btn-lg">
+                  {{ block.settings.btn_primary_text }}
+                  <span class="btn-arrow" style="width:36px;height:36px">{% render 'icon', name: 'arrow-right', size: 18 %}</span>
+                </a>
+              {%- endif -%}
+              {%- if block.settings.btn_secondary_text != blank -%}
+                <a href="{{ block.settings.btn_secondary_url }}" class="btn btn-outline btn-lg">
+                  {{ block.settings.btn_secondary_text }}
+                </a>
+              {%- endif -%}
+            </div>
+
+            <!-- Trust micro-badges -->
+            <div class="hero-slide__trust">
+              {%- if block.settings.trust_1 != blank -%}
+                <span class="hero-slide__trust-item">✅ {{ block.settings.trust_1 }}</span>
+              {%- endif -%}
+              {%- if block.settings.trust_2 != blank -%}
+                <span class="hero-slide__trust-item">🚚 {{ block.settings.trust_2 }}</span>
+              {%- endif -%}
+              {%- if block.settings.trust_3 != blank -%}
+                <span class="hero-slide__trust-item">🔒 {{ block.settings.trust_3 }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <!-- ── Image ──────────────────────────────────── -->
+          <div class="hero-slide__image-wrap">
+            <div class="hero-slide__image-blob" aria-hidden="true"></div>
+
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 1000
+                | image_tag:
+                  class: 'hero-slide__image',
+                  loading: forloop.first | ternary: 'eager', 'lazy',
+                  fetchpriority: forloop.first | ternary: 'high', 'auto',
+                  width: 600,
+                  height: 600,
+                  sizes: '(max-width:900px) 100vw, 50vw',
+                  srcset: block.settings.image | image_url: width: 400 | append: ' 400w, ' | append: (block.settings.image | image_url: width: 700) | append: ' 700w, ' | append: (block.settings.image | image_url: width: 1000) | append: ' 1000w',
+                  alt: block.settings.image.alt | default: block.settings.title | escape
+              }}
+            {%- elsif block.settings.product != blank -%}
+              {%- assign slide_product = all_products[block.settings.product] -%}
+              {%- if slide_product.featured_image -%}
+                {{
+                  slide_product.featured_image
+                  | image_url: width: 800
+                  | image_tag:
+                    class: 'hero-slide__image',
+                    loading: forloop.first | ternary: 'eager', 'lazy',
+                    width: 600, height: 600,
+                    alt: slide_product.featured_image.alt | default: slide_product.title | escape
+                }}
+              {%- else -%}
+                <div class="hero-slide__image-placeholder" aria-hidden="true">🤖</div>
+              {%- endif -%}
+            {%- else -%}
+              <div class="hero-slide__image-placeholder" aria-hidden="true">{{ block.settings.placeholder_emoji | default: '🤖' }}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <!-- Slider controls -->
+  {%- if section.blocks.size > 1 -%}
+    <button id="HeroSliderPrev" class="hero-slider__prev" aria-label="{{ 'sections.slideshow.previous_slide' | t }}">
+      {% render 'icon', name: 'arrow-left', size: 20 %}
+    </button>
+    <button id="HeroSliderNext" class="hero-slider__next" aria-label="{{ 'sections.slideshow.next_slide' | t }}">
+      {% render 'icon', name: 'arrow-right', size: 20 %}
+    </button>
+    <div class="hero-slider__controls" role="tablist" aria-label="Slide navigation">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'slide' -%}
+          <button class="hero-slider__dot{% if forloop.first %} is-active{% endif %}" role="tab" aria-label="Slide {{ forloop.index }}"></button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <!-- Cloud bottom edge (Ref A) -->
+  {%- if section.settings.show_cloud_divider -%}
+    {% render 'cloud-divider', direction: 'down', color: '#F4F8FF' %}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "tag": "section",
+  "class": "section-hero",
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge text",
+          "default": "🎨 Screen-Free Fun for Ages 3+"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Headline",
+          "info": "Wrap one phrase in |pipe characters| to highlight it in the brand color.",
+          "default": "Your Child's |Creative| Companion"
+        },
+        {
+          "type": "text",
+          "id": "price_line",
+          "label": "Price / offer line",
+          "default": "Now only $29.99 — was $49.99 (40% OFF)"
+        },
+        {
+          "type": "textarea",
+          "id": "desc",
+          "label": "Description",
+          "default": "Step-by-step drawing guidance. No screens. No frustration. Just pure creative confidence — right out of the box."
+        },
+        {
+          "type": "text",
+          "id": "btn_primary_text",
+          "label": "Primary button text",
+          "default": "Add to Cart"
+        },
+        {
+          "type": "url",
+          "id": "btn_primary_url",
+          "label": "Primary button URL"
+        },
+        {
+          "type": "text",
+          "id": "btn_secondary_text",
+          "label": "Secondary button text",
+          "default": "Read More"
+        },
+        {
+          "type": "url",
+          "id": "btn_secondary_url",
+          "label": "Secondary button URL"
+        },
+        {
+          "type": "text",
+          "id": "trust_1",
+          "label": "Trust badge 1",
+          "default": "30-Day Money-Back"
+        },
+        {
+          "type": "text",
+          "id": "trust_2",
+          "label": "Trust badge 2",
+          "default": "Free Tracked Shipping"
+        },
+        {
+          "type": "text",
+          "id": "trust_3",
+          "label": "Trust badge 3",
+          "default": "Secure Checkout"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide image",
+          "info": "Recommended: 700×700px square product image."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Or: link to product (uses its featured image)",
+          "info": "Only used if no image is selected above."
+        },
+        {
+          "type": "text",
+          "id": "placeholder_emoji",
+          "label": "Placeholder emoji (if no image)",
+          "default": "🤖"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_cloud_divider",
+      "label": "Show cloud wave at bottom of hero",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "slider_label",
+      "label": "Slider accessibility label",
+      "default": "ToddsIQ™ featured products"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "badge": "🎨 Screen-Free Fun for Ages 3+",
+            "title": "Your Child's |Creative| Companion",
+            "price_line": "Now only $29.99 — was $49.99 (40% OFF)",
+            "desc": "Step-by-step drawing guidance. No screens. No frustration. Just pure creative confidence — right out of the box.",
+            "btn_primary_text": "Add to Cart",
+            "btn_secondary_text": "Read More",
+            "trust_1": "30-Day Money-Back",
+            "trust_2": "Free Tracked Shipping",
+            "trust_3": "Secure Checkout",
+            "placeholder_emoji": "🤖"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "badge": "🚂 STEM Learning",
+            "title": "Build. Play. |Learn.|",
+            "price_line": "Now only $24.99 — was $39.99",
+            "desc": "The ToddsIQ™ 3D STEM Magic Track Train Set sparks engineering thinking in kids aged 3 and up.",
+            "btn_primary_text": "Shop Train Set",
+            "btn_secondary_text": "Learn More",
+            "trust_1": "Safe for Ages 3+",
+            "trust_2": "Free Tracked Shipping",
+            "trust_3": "30-Day Guarantee",
+            "placeholder_emoji": "🚂"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{%- comment -%}
+  Cloud / wave SVG divider snippet.
+  Usage: {% render 'cloud-divider', direction: 'down', color: '#ffffff', flip: false %}
+  direction: 'down' (points down, sits at bottom of section)
+              'up'   (points up, sits at top of section)
+  color:     fill color of the clouds (the section below's background)
+  flip:      true to mirror horizontally
+{%- endcomment -%}
+
+{%- assign div_color = color | default: '#ffffff' -%}
+{%- assign div_direction = direction | default: 'down' -%}
+
+{%- if div_direction == 'down' -%}
+  <div class="cloud-divider" aria-hidden="true"{% if flip %} style="transform:scaleX(-1)"{% endif %}>
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path fill="{{ div_color }}" d="
+        M0,80
+        L0,40
+        C30,40 50,20 80,20
+        C110,20 130,50 160,50
+        C190,50 210,25 250,25
+        C290,25 310,55 350,55
+        C390,55 420,30 460,30
+        C500,30 520,55 560,55
+        C600,55 630,25 670,25
+        C710,25 730,50 770,50
+        C810,50 840,20 880,20
+        C920,20 940,50 980,50
+        C1020,50 1050,25 1090,25
+        C1130,25 1150,55 1190,55
+        C1230,55 1260,30 1300,30
+        C1340,30 1370,55 1410,50
+        L1440,48 L1440,80 Z
+      "/>
+    </svg>
+  </div>
+{%- else -%}
+  <div class="cloud-divider" aria-hidden="true" style="transform:rotate(180deg){% if flip %} scaleX(-1){% endif %}">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path fill="{{ div_color }}" d="
+        M0,80
+        L0,40
+        C30,40 50,20 80,20
+        C110,20 130,50 160,50
+        C190,50 210,25 250,25
+        C290,25 310,55 350,55
+        C390,55 420,30 460,30
+        C500,30 520,55 560,55
+        C600,55 630,25 670,25
+        C710,25 730,50 770,50
+        C810,50 840,20 880,20
+        C920,20 940,50 980,50
+        C1020,50 1050,25 1090,25
+        C1130,25 1150,55 1190,55
+        C1230,55 1260,30 1300,30
+        C1340,30 1370,55 1410,50
+        L1440,48 L1440,80 Z
+      "/>
+    </svg>
+  </div>
+{%- endif -%}

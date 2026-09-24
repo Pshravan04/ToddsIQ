@@ -1,0 +1,183 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="section" style="padding-top:var(--space-8)">
+  <div class="container">
+    <div class="product-page">
+      
+      <!-- ── Left: Gallery ───────────────────────────────────── -->
+      <div class="product-gallery" id="ProductGallery">
+        <div class="product-gallery__main">
+          {%- if product.featured_image -%}
+            <img
+              src="{{ product.featured_image | image_url: width: 1200 }}"
+              srcset="{{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 1200 }} 1200w"
+              sizes="(max-width:767px) 100vw, 50vw"
+              alt="{{ product.title | escape }}"
+              data-main-image
+            >
+          {%- else -%}
+            <span style="font-size:6rem">🧸</span>
+          {%- endif -%}
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="product-gallery__thumbs">
+            {%- for img in product.images -%}
+              <button
+                class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+                data-thumb-url="{{ img | image_url: width: 1200 }}"
+                data-thumb-srcset="{{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 1200 }} 1200w"
+                aria-label="View image {{ forloop.index }}"
+              >
+                {{ img | image_url: width: 152 | image_tag: loading: 'lazy', width: 76, height: 76 }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- ── Right: Product Info ─────────────────────────────── -->
+      <div class="product-info">
+        <p class="product-info__brand">{{ product.vendor | default: shop.name }}</p>
+        <h1 class="product-info__title">{{ product.title }}</h1>
+        
+        <!-- Ratings snippet -->
+        <div class="product-info__rating">
+          <span style="color:var(--color-star);font-size:1.125rem">★★★★★</span>
+          <span style="font-size:.875rem;font-weight:700">4.9/5</span>
+          <span style="color:var(--color-text-muted);font-size:.875rem">({{ product.metafields.reviews.rating_count | default: '10K+' }} reviews)</span>
+        </div>
+
+        <!-- Price -->
+        <div class="product-info__price-block">
+          <span class="product-info__current-price" data-product-price>{{ current_variant.price | money }}</span>
+          
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="product-info__compare-price" style="margin-left:.5rem" data-compare-price>{{ current_variant.compare_at_price | money }}</span>
+            {%- assign saved_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
+            <span class="product-info__save-badge" style="margin-left:.5rem" data-save-badge>Save {{ saved_pct }}%</span>
+          {%- else -%}
+            <span class="product-info__compare-price" style="margin-left:.5rem" data-compare-price></span>
+            <span class="product-info__save-badge" style="margin-left:.5rem" data-save-badge hidden></span>
+          {%- endif -%}
+        </div>
+
+        <p class="product-info__desc">{{ product.description | strip_html | truncate: 160 }}</p>
+
+        <!-- Form -->
+        <form action="/cart/add" method="post" enctype="multipart/form-data" id="ProductForm" data-product-form data-variants='{{ product.variants | json | escape }}'>
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          <!-- Variant selectors (buttons) -->
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div style="margin-bottom:1.5rem">
+                <p class="variant-selector__label">{{ option.name }}</p>
+                <div class="variant-options">
+                  {%- for value in option.values -%}
+                    {%- assign opt_active = false -%}
+                    {%- if option.selected_value == value -%}{%- assign opt_active = true -%}{%- endif -%}
+                    <button
+                      type="button"
+                      class="variant-option{% if opt_active %} is-active{% endif %}"
+                      data-variant-opt
+                      data-option-group="option{{ option.position }}"
+                      data-option-value="{{ value | escape }}"
+                    >
+                      {{ value }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <!-- Quantity -->
+          <div class="quantity-selector">
+            <span class="quantity-selector__label">{{ 'products.product.quantity' | t }}</span>
+            <div class="quantity-control-lg" data-qty-wrapper>
+              <button type="button" class="qty-btn" data-qty-action="dec" aria-label="Decrease">{% render 'icon', name: 'minus', size: 16 %}</button>
+              <span class="qty-display" data-qty-display>1</span>
+              <button type="button" class="qty-btn" data-qty-action="inc" aria-label="Increase">{% render 'icon', name: 'plus', size: 16 %}</button>
+              <input type="hidden" name="quantity" value="1" data-qty-input>
+            </div>
+          </div>
+
+          <!-- ATC Row -->
+          <div class="product-info__atc-row">
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg"
+              style="flex:1"
+              id="ProductFormATC"
+              data-atc-btn
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+            <!-- Dynamic checkout buttons (Shopify Pay/Apple Pay) -->
+            {%- if section.settings.show_dynamic_checkout -%}
+              {{ form | payment_button }}
+            {%- endif -%}
+          </div>
+
+          <!-- Trust items -->
+          <div class="product-info__trust" style="margin-bottom:var(--space-8)">
+            <span class="product-info__trust-item">{% render 'icon', name: 'truck', size: 18 %} Free Tracked Shipping</span>
+            <span class="product-info__trust-item">{% render 'icon', name: 'shield', size: 18 %} 30-Day Guarantee</span>
+            <span class="product-info__trust-item">{% render 'icon', name: 'check', size: 18 %} Safe for ages 3+</span>
+          </div>
+        </form>
+
+        <!-- Product Boxes (Ref B features list) -->
+        <div class="product-box">
+          <h3 class="product-box__title">What's in the box?</h3>
+          <div class="product-box__list">
+            <div class="product-box__item">{% render 'icon', name: 'check', size: 18, class: 'text-primary' %} 1× ToddsIQ™ Drawing Robot</div>
+            <div class="product-box__item">{% render 'icon', name: 'check', size: 18, class: 'text-primary' %} 150× Interactive Drawing Cards</div>
+            <div class="product-box__item">{% render 'icon', name: 'check', size: 18, class: 'text-primary' %} 2× Washable Markers</div>
+            <div class="product-box__item">{% render 'icon', name: 'check', size: 18, class: 'text-primary' %} 1× USB Charging Cable</div>
+          </div>
+        </div>
+        
+        <!-- Description block -->
+        <div class="rte">
+          {{ product.description }}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Sticky ATC -->
+<div class="sticky-atc" id="StickyAtc">
+  <div class="sticky-atc__inner">
+    <div style="flex:1;overflow:hidden">
+      <div class="sticky-atc__title text-truncate">{{ product.title }}</div>
+      <div style="font-weight:700;color:var(--color-primary);font-size:.875rem">{{ current_variant.price | money }}</div>
+    </div>
+    <button class="btn btn-primary btn-sm" data-sticky-atc>
+      {{ 'products.product.add_to_cart' | t }}
+    </button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Layout",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout buttons",
+      "info": "Lets customers check out directly using Apple Pay, PayPal, etc.",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

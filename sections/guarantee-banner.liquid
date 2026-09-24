@@ -1,0 +1,79 @@
+<section class="guarantee-banner section" style="padding-bottom:0">
+  <!-- Ref A Cloud Top Edge -->
+  {% render 'cloud-divider', direction: 'up', color: 'var(--color-bg)' %}
+  
+  <div class="container" style="position:relative;z-index:1;padding-top:var(--space-12);padding-bottom:var(--space-12)">
+    <div class="section-header section-header--center text-center reveal">
+      <h2 class="display-md" style="color:#fff">{{ section.settings.title }}</h2>
+      <p style="color:rgba(255,255,255,.8);max-width:600px;margin:0 auto;line-height:1.7">{{ section.settings.text }}</p>
+    </div>
+
+    <div class="guarantee-badges reveal reveal-d2">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'badge' -%}
+          <div class="guarantee-badge" {{ block.shopify_attributes }}>
+            <div class="guarantee-badge__icon" aria-hidden="true">{{ block.settings.icon_emoji }}</div>
+            <p class="guarantee-badge__text">{{ block.settings.title }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <!-- Ref A Cloud Bottom Edge -->
+  {% render 'cloud-divider', direction: 'down', color: 'var(--color-bg)' %}
+</section>
+
+{% schema %}
+{
+  "name": "Guarantee Banner",
+  "tag": "section",
+  "class": "section-guarantee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "The ToddsIQ™ Promise"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "We’re confident your child will love their new drawing companion. If not, we offer a hassle-free refund policy."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon_emoji",
+          "label": "Icon emoji",
+          "default": "🛡️"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "30-Day Money-Back Guarantee"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Guarantee Banner",
+      "blocks": [
+        { "type": "badge", "settings": { "icon_emoji": "🛡️", "title": "30-Day Money-Back Guarantee" } },
+        { "type": "badge", "settings": { "icon_emoji": "🚚", "title": "Free Tracked Shipping" } },
+        { "type": "badge", "settings": { "icon_emoji": "🔒", "title": "100% Secure Checkout" } },
+        { "type": "badge", "settings": { "icon_emoji": "🧸", "title": "Kid-Safe Materials" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

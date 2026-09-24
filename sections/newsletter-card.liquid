@@ -1,0 +1,83 @@
+<section class="section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="newsletter-card reveal">
+      
+      <!-- Decorative product image in background (Ref B style) -->
+      {%- if section.settings.bg_image != blank -%}
+        {{
+          section.settings.bg_image
+          | image_url: width: 600
+          | image_tag: loading: 'lazy', class: 'newsletter-card__product'
+        }}
+      {%- endif -%}
+
+      <div style="position:relative;z-index:2">
+        <h2 class="newsletter-card__title">{{ section.settings.title }}</h2>
+        <p class="newsletter-card__desc">{{ section.settings.text }}</p>
+      </div>
+
+      <div style="position:relative;z-index:2">
+        {%- form 'customer', class: 'newsletter-form', data-newsletter-form: '' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          
+          <input
+            type="email"
+            name="contact[email]"
+            class="newsletter-input"
+            value="{{ form.email }}"
+            placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}"
+            required
+            aria-label="{{ 'general.newsletter_form.email_placeholder' | t }}"
+          >
+          <button type="submit" class="btn btn-dark">
+            {{ 'general.newsletter_form.submit' | t }}
+          </button>
+          
+          <!-- Success message container (hidden by default) -->
+          <div data-newsletter-success hidden style="flex-basis:100%;margin-top:.5rem;font-weight:700;font-size:.875rem">
+            {% render 'icon', name: 'check', size: 16, class: 'inline' %} {{ 'general.newsletter_form.confirmation' | t }}
+          </div>
+        {%- endform -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Card",
+  "tag": "section",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background around card",
+      "default": "#F4F8FF"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Join the ToddsIQ™ Family"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Sign up for exclusive offers, drawing tips, and early access to new toys."
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Card background decoration image (optional)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Card"
+    }
+  ]
+}
+{% endschema %}

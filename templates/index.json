@@ -1,0 +1,51 @@
+{
+  "name": "Home",
+  "sections": {
+    "hero": {
+      "type": "hero-slider"
+    },
+    "trending": {
+      "type": "trending-products"
+    },
+    "features": {
+      "type": "feature-cards"
+    },
+    "bss": {
+      "type": "best-selling-split"
+    },
+    "stats": {
+      "type": "stats-and-testimonial"
+    },
+    "how": {
+      "type": "how-it-works"
+    },
+    "before_after": {
+      "type": "before-after-slider"
+    },
+    "reviews": {
+      "type": "reviews"
+    },
+    "guarantee": {
+      "type": "guarantee-banner"
+    },
+    "faq": {
+      "type": "faq"
+    },
+    "helpdesk": {
+      "type": "helpdesk-banner"
+    }
+  },
+  "order": [
+    "hero",
+    "trending",
+    "features",
+    "bss",
+    "stats",
+    "how",
+    "before_after",
+    "reviews",
+    "guarantee",
+    "faq",
+    "helpdesk"
+  ]
+}

@@ -1,0 +1,98 @@
+<section class="section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="section-header section-header--center text-center reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="section-header__title display-md">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="faq-list reveal reveal-d2">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq' -%}
+          <div class="faq-item" {{ block.shopify_attributes }}>
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="FAQ-{{ section.id }}-{{ forloop.index }}"
+            >
+              {{ block.settings.question }}
+              <span class="faq-icon" aria-hidden="true">{% render 'icon', name: 'plus', size: 22 %}</span>
+            </button>
+            <div id="FAQ-{{ section.id }}-{{ forloop.index }}" class="faq-answer">
+              <div class="faq-answer__inner">{{ block.settings.answer }}</div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "class": "section-faq",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Got Questions?"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Everything you need to know about the ToddsIQ™ Drawing Robot."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What age is this for?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>It's perfectly designed for kids aged 3 and up!</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "Does it need batteries?", "answer": "<p>No! The ToddsIQ™ Drawing Robot is fully rechargeable via the included USB cable.</p>" } },
+        { "type": "faq", "settings": { "question": "Can it draw on any paper?", "answer": "<p>Yes, any standard blank paper works perfectly. It comes with markers, but most standard markers will fit in the arm.</p>" } },
+        { "type": "faq", "settings": { "question": "How long does shipping take?", "answer": "<p>Orders typically arrive within 5-8 business days depending on your location. Tracking is provided.</p>" } },
+        { "type": "faq", "settings": { "question": "What is the return policy?", "answer": "<p>We offer a 30-day money-back guarantee. If you're not satisfied, just contact our support team for a full refund.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,110 @@
+<section class="section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="section-header section-header--center text-center reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="section-header__title display-md">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- assign coll = collections[section.settings.collection] -%}
+    {%- assign limit = section.settings.product_limit -%}
+
+    <div class="products-grid">
+      {%- if coll != blank and coll.products_count > 0 -%}
+        {%- for prod in coll.products limit: limit -%}
+          {% render 'product-card', product: prod, show_atc: true, show_rating: true %}
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Placeholders if no collection assigned -->
+        {%- for i in (1..limit) -%}
+          <article class="product-card reveal reveal-d{{ forloop.index }}">
+            <div class="product-card__img-wrap">
+              <div class="product-card__img-placeholder">🧸</div>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__rating">
+                <span class="product-card__stars">★★★★★</span>
+                <span class="product-card__review-count">(12)</span>
+              </div>
+              <h3 class="product-card__title">Example Product {{ i }}</h3>
+              <div class="product-card__price-row">
+                <span class="price">$29.99</span>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_view_all and coll != blank and coll.products_count > limit -%}
+      <div class="text-center reveal" style="margin-top:var(--space-8)">
+        <a href="{{ coll.url }}" class="btn btn-outline btn-lg">
+          {{ 'collections.general.view_all' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "More To Love"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Shop Our Collection"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Expand your child's creativity with expansion packs and new toys."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "label": "Maximum products to show",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

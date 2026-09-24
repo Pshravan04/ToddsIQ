@@ -1,0 +1,109 @@
+<section class="feature-cards section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="feature-cards__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'card' -%}
+          <div
+            class="feature-card feature-card--{{ block.settings.color_variant }} reveal reveal-d{{ forloop.index }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="feature-card__icon" aria-hidden="true">{{ block.settings.icon_emoji }}</div>
+            <div>
+              <h3 class="feature-card__title">{{ block.settings.title }}</h3>
+              {%- if block.settings.desc != blank -%}
+                <p class="feature-card__desc">{{ block.settings.desc }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature Cards",
+  "tag": "section",
+  "class": "section-feature-cards",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background",
+      "default": "#F4F8FF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Feature Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon_emoji",
+          "label": "Icon emoji",
+          "default": "📵"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Screen-Free & Safe"
+        },
+        {
+          "type": "textarea",
+          "id": "desc",
+          "label": "Description",
+          "default": "Zero screen time. Hands-on creative play that parents feel great about."
+        },
+        {
+          "type": "select",
+          "id": "color_variant",
+          "label": "Card color",
+          "options": [
+            { "value": "pink",   "label": "Pink" },
+            { "value": "orange", "label": "Orange" },
+            { "value": "lilac",  "label": "Lilac / Periwinkle" }
+          ],
+          "default": "pink"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "icon_emoji": "📵",
+            "title": "Screen-Free & Safe",
+            "desc": "Zero screen time — pure hands-on creative play that parents feel great about.",
+            "color_variant": "pink"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "icon_emoji": "🚚",
+            "title": "Fast Free Shipping",
+            "desc": "Every order ships free with full parcel tracking included at no extra cost.",
+            "color_variant": "orange"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "icon_emoji": "🛡️",
+            "title": "30-Day Money-Back",
+            "desc": "Not happy? Get a full refund within 30 days — no questions, no hassle.",
+            "color_variant": "lilac"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

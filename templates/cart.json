@@ -1,0 +1,19 @@
+{
+  "name": "Cart",
+  "sections": {
+    "main": {
+      "type": "main-cart"
+    },
+    "related": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Don't Forget These",
+        "subtitle": "Grab them before you checkout."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

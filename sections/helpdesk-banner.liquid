@@ -1,0 +1,72 @@
+<section class="section" style="background:{{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="helpdesk-banner reveal">
+      <div class="helpdesk-banner__icon" aria-hidden="true">{{ section.settings.icon_emoji }}</div>
+      <div class="helpdesk-banner__content">
+        <h2 class="helpdesk-banner__title">{{ section.settings.title }}</h2>
+        <p class="helpdesk-banner__desc">{{ section.settings.text }}</p>
+      </div>
+      {%- if section.settings.btn_text != blank -%}
+        <div style="flex-shrink:0">
+          <a href="{{ section.settings.btn_url }}" class="btn btn-dark btn-lg">
+            {% render 'icon', name: 'mail', size: 18 %}
+            {{ section.settings.btn_text }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Helpdesk Banner",
+  "tag": "section",
+  "class": "section-helpdesk",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background around banner",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "icon_emoji",
+      "label": "Icon emoji",
+      "default": "👋"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Still need help?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Our friendly customer support team is available 24/7. Just drop us an email."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "Contact Support"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Helpdesk Banner",
+      "settings": {
+        "btn_url": "mailto:Support@toddsiq.com"
+      }
+    }
+  ]
+}
+{% endschema %}

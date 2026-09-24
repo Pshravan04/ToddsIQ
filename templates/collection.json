@@ -1,0 +1,15 @@
+{
+  "name": "Collection",
+  "sections": {
+    "main": {
+      "type": "main-collection"
+    },
+    "guarantee": {
+      "type": "guarantee-banner"
+    }
+  },
+  "order": [
+    "main",
+    "guarantee"
+  ]
+}
