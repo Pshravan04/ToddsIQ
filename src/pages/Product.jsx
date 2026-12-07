@@ -757,6 +757,64 @@ export default function Product() {
                      Buy It Now
                   </button>
                 </div>
+
+                {/* Reassurance Cards & Payment Icons */}
+                <div className="pt-2 space-y-3">
+                  <p className="text-center text-xs font-medium text-ink-muted">
+                    Free US shipping &middot; 30-day happiness guarantee
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <Link
+                      to="/shipping"
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white hover:bg-[#FBF9F5] border-2 border-ink shadow-[2px_2px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
+                    >
+                      <span className="material-symbols-outlined text-coral text-xl shrink-0">local_shipping</span>
+                      <div className="leading-tight">
+                        <div className="font-display font-extrabold text-xs text-ink">Free shipping</div>
+                        <div className="text-[11px] font-medium text-ink-muted">Across the US</div>
+                      </div>
+                    </Link>
+
+                    <Link
+                      to="/refund-policy"
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white hover:bg-[#FBF9F5] border-2 border-ink shadow-[2px_2px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
+                    >
+                      <span className="material-symbols-outlined text-coral text-xl shrink-0">history</span>
+                      <div className="leading-tight">
+                        <div className="font-display font-extrabold text-xs text-ink">30-day</div>
+                        <div className="text-[11px] font-medium text-ink-muted">Guarantee</div>
+                      </div>
+                    </Link>
+
+                    <Link
+                      to="/faq"
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white hover:bg-[#FBF9F5] border-2 border-ink shadow-[2px_2px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
+                    >
+                      <span className="material-symbols-outlined text-coral text-xl shrink-0">lock</span>
+                      <div className="leading-tight">
+                        <div className="font-display font-extrabold text-xs text-ink">Secure</div>
+                        <div className="text-[11px] font-medium text-ink-muted">Checkout</div>
+                      </div>
+                    </Link>
+                  </div>
+
+                  {/* Payment Badges */}
+                  <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1" aria-label="Accepted payment methods">
+                    <span className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-[#016FD0] text-white font-display font-black text-[9px] tracking-tight leading-none">AMEX</span>
+                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-white border border-ink/20 text-ink font-display font-bold text-[10px]"> Pay</span>
+                    <span className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-white border border-ink/20 text-ink font-display font-black text-[9px] tracking-tight">DISCOVER</span>
+                    <span className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-white border border-ink/20 text-ink font-display font-bold text-[10px]">G Pay</span>
+                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-[#FFB3C7] text-ink font-display font-black text-[10px]">Klarna</span>
+                    <span className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-[#141414] border border-ink/20" title="Mastercard">
+                      <span className="w-3 h-3 rounded-full bg-[#EB001B] inline-block" />
+                      <span className="w-3 h-3 rounded-full bg-[#F79E1B] -ml-1.5 inline-block opacity-90" />
+                    </span>
+                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-white border border-ink/20 text-[#003087] font-display font-black text-[10px] italic">PayPal</span>
+                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-[#5A31F4] text-white font-display font-black text-[10px]">shop</span>
+                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-[#1A1F71] text-white font-display font-black text-[10px] italic">VISA</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
