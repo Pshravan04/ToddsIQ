@@ -734,18 +734,36 @@ export default function Product() {
                 </div>
 
                 {/* Reassurance */}
-                <div className="pt-2 border-t border-ink/10 grid grid-cols-3 gap-2 text-center text-xs text-ink-muted font-medium">
-                  <Link to="/refund-policy" className="flex flex-col items-center gap-1 hover:text-coral transition-colors">
-                    <span className="material-symbols-outlined text-teal text-xl">verified_user</span>
-                    <span>30-Day Trial</span>
+                <div className="pt-3 border-t border-ink/10 grid grid-cols-3 gap-2.5 sm:gap-3">
+                  <Link
+                    to="/refund-policy"
+                    className="group flex flex-col items-center text-center gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-[#FBF9F5] hover:bg-teal/10 border-2 border-ink/15 hover:border-ink shadow-[2px_2px_0px_rgba(30,42,56,0.12)] hover:shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
+                  >
+                    <span className="w-9 h-9 rounded-xl bg-teal/15 border border-teal/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <span className="material-symbols-outlined text-teal text-xl">verified_user</span>
+                    </span>
+                    <span className="font-display font-extrabold text-xs sm:text-[13px] text-ink leading-tight">30-Day Trial</span>
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-ink-muted leading-none">Money-Back</span>
                   </Link>
-                  <Link to="/shipping" className="flex flex-col items-center gap-1 hover:text-coral transition-colors">
-                    <span className="material-symbols-outlined text-coral text-xl">local_shipping</span>
-                    <span>Fast Shipping</span>
+                  <Link
+                    to="/shipping"
+                    className="group flex flex-col items-center text-center gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-[#FBF9F5] hover:bg-coral/10 border-2 border-ink/15 hover:border-ink shadow-[2px_2px_0px_rgba(30,42,56,0.12)] hover:shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
+                  >
+                    <span className="w-9 h-9 rounded-xl bg-coral/15 border border-coral/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <span className="material-symbols-outlined text-coral text-xl">local_shipping</span>
+                    </span>
+                    <span className="font-display font-extrabold text-xs sm:text-[13px] text-ink leading-tight">Fast Shipping</span>
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-ink-muted leading-none">24–48h Dispatch</span>
                   </Link>
-                  <Link to="/faq" className="flex flex-col items-center gap-1 hover:text-coral transition-colors">
-                    <span className="material-symbols-outlined text-periwinkle text-xl">eco</span>
-                    <span>Kid Safe</span>
+                  <Link
+                    to="/faq"
+                    className="group flex flex-col items-center text-center gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-[#FBF9F5] hover:bg-periwinkle/10 border-2 border-ink/15 hover:border-ink shadow-[2px_2px_0px_rgba(30,42,56,0.12)] hover:shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
+                  >
+                    <span className="w-9 h-9 rounded-xl bg-periwinkle/15 border border-periwinkle/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <span className="material-symbols-outlined text-periwinkle text-xl">eco</span>
+                    </span>
+                    <span className="font-display font-extrabold text-xs sm:text-[13px] text-ink leading-tight">Kid Safe</span>
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-ink-muted leading-none">Non-Toxic</span>
                   </Link>
                 </div>
 
