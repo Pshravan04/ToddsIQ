@@ -4,7 +4,8 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
-import { getProductByHandle } from '../services/shopify/products';
+import { getProductByHandle, getProducts } from '../services/shopify/products';
+import ProductCard from '../components/ProductCard';
 import drawingRobotImg from '../assets/drawing_companion_robot.jpg';
 import creativeRobotImg from '../assets/creative_potential_robot.jpg';
 import heroToysBannerImg from '../assets/hero_toys_banner.jpg';
@@ -124,6 +125,7 @@ export default function Product() {
   const [recentPurchase, setRecentPurchase] = useState(null);
   const [showPurchaseToast, setShowPurchaseToast] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [recommendedProducts, setRecommendedProducts] = useState([]);
   const ctaRef = useRef(null);
 
   useEffect(() => {
@@ -153,6 +155,39 @@ export default function Product() {
     setSelectedOptions({});
     setIsDescExpanded(false);
   }, [routeParam]);
+
+  useEffect(() => {
+    if (!product) {
+      setRecommendedProducts([]);
+      return;
+    }
+    let cancelled = false;
+    async function fetchRecommended() {
+      const allProducts = await getProducts();
+      if (cancelled || !Array.isArray(allProducts)) return;
+
+      const currentIds = new Set([product.id, product.handle, product.slug].filter(Boolean));
+      const currentCats = new Set((product.categories || []).map(c => c.toLowerCase()));
+
+      const candidates = allProducts
+        .filter(p => p && !currentIds.has(p.id) && !currentIds.has(p.handle) && !currentIds.has(p.slug))
+        .map(p => {
+          let score = 0;
+          if (product.ageBand && p.ageBand === product.ageBand) score += 2;
+          (p.categories || []).forEach(c => {
+            if (currentCats.has(c.toLowerCase())) score += 1;
+          });
+          return { product: p, score };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 4)
+        .map(entry => entry.product);
+
+      setRecommendedProducts(candidates);
+    }
+    fetchRecommended();
+    return () => { cancelled = true; };
+  }, [product]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -1080,6 +1115,41 @@ export default function Product() {
           </div>
         </section>
       </FadeInUp>
+
+      {/* ─── RECOMMENDED PRODUCTS ─── */}
+      {recommendedProducts.length > 0 && (
+        <FadeInUp>
+          <section className="py-12 md:py-16 bg-[#F4F1EA] border-t-2 border-ink">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                  <span className="inline-block px-3 py-1 rounded-full bg-marigold/30 text-ink border border-ink/20 font-display font-bold text-xs uppercase tracking-wider mb-3">
+                    You May Also Like
+                  </span>
+                  <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-black text-ink">
+                    Recommended Products
+                  </h2>
+                  <p className="text-sm sm:text-base text-ink-muted mt-1">
+                    More screen-free favorites picked for your child&apos;s age &amp; interests.
+                  </p>
+                </div>
+                <Link
+                  to="/collections/all"
+                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-marigold/20 border-2 border-ink font-display font-bold text-xs sm:text-sm shadow-[2px_2px_0px_#1E2A38] hover:-translate-y-0.5 transition-all text-ink shrink-0 self-start sm:self-auto"
+                >
+                  View All Toys →
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {recommendedProducts.map(rec => (
+                  <ProductCard key={rec.id || rec.handle || rec.slug} product={rec} />
+                ))}
+              </div>
+            </div>
+          </section>
+        </FadeInUp>
+      )}
 
     </div>
   );
