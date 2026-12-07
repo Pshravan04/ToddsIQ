@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyAtc();
   initNewsletterForms();
   initProductPageForms();
+  initProductRecommendations();
 });
 
 /* ── 3. Countdown Timer (announcement bar) ─────────────────── */
@@ -284,9 +285,11 @@ function initFAQ() {
 }
 
 /* ── 9. Scroll Reveal ──────────────────────────────────────── */
-function initScrollReveal() {
+function initScrollReveal(ctx = document) {
+  const targets = $$('.reveal', ctx);
+  if (!targets.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $$('.reveal').forEach(el => el.classList.add('is-visible'));
+    targets.forEach(el => el.classList.add('is-visible'));
     return;
   }
   const obs = new IntersectionObserver(entries => {
@@ -294,7 +297,7 @@ function initScrollReveal() {
       if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  $$('.reveal').forEach(el => obs.observe(el));
+  targets.forEach(el => obs.observe(el));
 }
 
 /* ── 10. Product Gallery ───────────────────────────────────── */
@@ -425,7 +428,36 @@ function initNewsletterForms() {
   });
 }
 
-/* ── 16. Money formatting ───────────────────────────────────── */
+/* ── 16. Product Recommendations ───────────────────────────── */
+function initProductRecommendations() {
+  $$('[data-product-recommendations]').forEach(container => {
+    const url = container.dataset.url;
+    if (!url) return;
+
+    const obs = new IntersectionObserver(async entries => {
+      if (!entries[0].isIntersecting) return;
+      obs.unobserve(container);
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const html = await res.text();
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        const fresh = tmp.querySelector('[data-product-recommendations]');
+        if (fresh && fresh.querySelectorAll('.product-card').length > 0) {
+          container.innerHTML = fresh.innerHTML;
+          initScrollReveal(container);
+        }
+      } catch (err) {
+        console.error('[ToddsIQ] productRecommendations error:', err);
+      }
+    }, { rootMargin: '0px 0px 400px 0px' });
+
+    obs.observe(container);
+  });
+}
+
+/* ── 17. Money formatting ───────────────────────────────────── */
 function formatMoney(cents) {
   const amount = (cents / 100).toFixed(2);
   return `$${amount}`;

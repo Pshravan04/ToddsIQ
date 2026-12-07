@@ -1,0 +1,117 @@
+<section
+  class="section product-recommendations"
+  style="background:{{ section.settings.bg_color }};"
+  data-product-recommendations
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+>
+  <div class="container">
+    {%- assign limit = section.settings.products_to_show -%}
+    {%- assign has_recommendations = false -%}
+
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      {%- assign has_recommendations = true -%}
+      {%- assign rec_products = recommendations.products -%}
+    {%- else -%}
+      {%- assign fallback_coll = collections[section.settings.fallback_collection] -%}
+      {%- if fallback_coll == blank or fallback_coll.products_count == 0 -%}
+        {%- assign fallback_coll = collections.all -%}
+      {%- endif -%}
+      {%- if fallback_coll != blank and fallback_coll.products_count > 0 -%}
+        {%- assign rec_products = fallback_coll.products -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if has_recommendations or rec_products != blank -%}
+      <div class="section-header section-header--center text-center reveal">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="section-header__title display-md">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="products-grid">
+        {%- assign rendered_count = 0 -%}
+        {%- for prod in rec_products -%}
+          {%- if prod.id != product.id and rendered_count < limit -%}
+            {% render 'product-card',
+              product: prod,
+              show_atc: section.settings.show_atc,
+              show_rating: section.settings.show_rating
+            %}
+            {%- assign rendered_count = rendered_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "tag": "section",
+  "class": "section-product-recommendations",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F8FAFC"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "You May Also Like"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Recommended Products"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Hand-picked favorites that pair great with this item."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "label": "Maximum products to show",
+      "default": 4
+    },
+    {
+      "type": "collection",
+      "id": "fallback_collection",
+      "label": "Fallback collection (if recommendations are empty)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_atc",
+      "label": "Show quick add-to-cart button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show star rating",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Recommendations"
+    }
+  ]
+}
+{% endschema %}

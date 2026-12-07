@@ -11,10 +11,12 @@
       "type": "reviews"
     },
     "related": {
-      "type": "featured-collection",
+      "type": "product-recommendations",
       "settings": {
-        "title": "You May Also Like",
-        "subtitle": "Recommended for you."
+        "eyebrow": "You May Also Like",
+        "title": "Recommended Products",
+        "subtitle": "Hand-picked favorites that pair great with this item.",
+        "products_to_show": 4
       }
     }
   },
