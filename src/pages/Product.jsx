@@ -487,6 +487,31 @@ export default function Product() {
                       <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink leading-tight">
                         {product.title}
                       </h1>
+
+                      {/* Highlight Pills */}
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <Link
+                          to="/shipping"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#FBF9F5] border-2 border-ink font-display font-bold text-xs sm:text-[13px] text-ink transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-[16px] text-ink">local_shipping</span>
+                          <span>Fast Shipping</span>
+                        </Link>
+                        <Link
+                          to="/refund-policy"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-marigold hover:bg-marigold/90 border-2 border-ink font-display font-bold text-xs sm:text-[13px] text-ink transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-[16px] text-ink">verified_user</span>
+                          <span>30-Day Trial</span>
+                        </Link>
+                        <Link
+                          to="/faq"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#FBF9F5] border-2 border-ink font-display font-bold text-xs sm:text-[13px] text-ink transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-[16px] text-ink">eco</span>
+                          <span>Kid Safe</span>
+                        </Link>
+                      </div>
                       
                       {/* Description Paragraph with Read More / Read Less Toggle */}
                       <div className="mt-2.5">
@@ -732,41 +757,6 @@ export default function Product() {
                      Buy It Now
                   </button>
                 </div>
-
-                {/* Reassurance */}
-                <div className="pt-3 border-t border-ink/10 grid grid-cols-3 gap-2.5 sm:gap-3">
-                  <Link
-                    to="/refund-policy"
-                    className="group flex flex-col items-center text-center gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-[#FBF9F5] hover:bg-teal/10 border-2 border-ink/15 hover:border-ink shadow-[2px_2px_0px_rgba(30,42,56,0.12)] hover:shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
-                  >
-                    <span className="w-9 h-9 rounded-xl bg-teal/15 border border-teal/30 flex items-center justify-center group-hover:scale-105 transition-transform">
-                      <span className="material-symbols-outlined text-teal text-xl">verified_user</span>
-                    </span>
-                    <span className="font-display font-extrabold text-xs sm:text-[13px] text-ink leading-tight">30-Day Trial</span>
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-ink-muted leading-none">Money-Back</span>
-                  </Link>
-                  <Link
-                    to="/shipping"
-                    className="group flex flex-col items-center text-center gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-[#FBF9F5] hover:bg-coral/10 border-2 border-ink/15 hover:border-ink shadow-[2px_2px_0px_rgba(30,42,56,0.12)] hover:shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
-                  >
-                    <span className="w-9 h-9 rounded-xl bg-coral/15 border border-coral/30 flex items-center justify-center group-hover:scale-105 transition-transform">
-                      <span className="material-symbols-outlined text-coral text-xl">local_shipping</span>
-                    </span>
-                    <span className="font-display font-extrabold text-xs sm:text-[13px] text-ink leading-tight">Fast Shipping</span>
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-ink-muted leading-none">24–48h Dispatch</span>
-                  </Link>
-                  <Link
-                    to="/faq"
-                    className="group flex flex-col items-center text-center gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-[#FBF9F5] hover:bg-periwinkle/10 border-2 border-ink/15 hover:border-ink shadow-[2px_2px_0px_rgba(30,42,56,0.12)] hover:shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 transition-all"
-                  >
-                    <span className="w-9 h-9 rounded-xl bg-periwinkle/15 border border-periwinkle/30 flex items-center justify-center group-hover:scale-105 transition-transform">
-                      <span className="material-symbols-outlined text-periwinkle text-xl">eco</span>
-                    </span>
-                    <span className="font-display font-extrabold text-xs sm:text-[13px] text-ink leading-tight">Kid Safe</span>
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-ink-muted leading-none">Non-Toxic</span>
-                  </Link>
-                </div>
-
               </div>
             </div>
           </div>
