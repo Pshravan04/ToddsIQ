@@ -6,6 +6,7 @@ import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { getProductByHandle, getProducts } from '../services/shopify/products';
 import ProductCard from '../components/ProductCard';
+import PaymentIcons from '../components/PaymentIcons';
 import drawingRobotImg from '../assets/drawing_companion_robot.jpg';
 import creativeRobotImg from '../assets/creative_potential_robot.jpg';
 import heroToysBannerImg from '../assets/hero_toys_banner.jpg';
@@ -800,20 +801,7 @@ export default function Product() {
                   </div>
 
                   {/* Payment Badges */}
-                  <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1" aria-label="Accepted payment methods">
-                    <span className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-[#016FD0] text-white font-display font-black text-[9px] tracking-tight leading-none">AMEX</span>
-                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-white border border-ink/20 text-ink font-display font-bold text-[10px]"> Pay</span>
-                    <span className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-white border border-ink/20 text-ink font-display font-black text-[9px] tracking-tight">DISCOVER</span>
-                    <span className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-white border border-ink/20 text-ink font-display font-bold text-[10px]">G Pay</span>
-                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-[#FFB3C7] text-ink font-display font-black text-[10px]">Klarna</span>
-                    <span className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-[#141414] border border-ink/20" title="Mastercard">
-                      <span className="w-3 h-3 rounded-full bg-[#EB001B] inline-block" />
-                      <span className="w-3 h-3 rounded-full bg-[#F79E1B] -ml-1.5 inline-block opacity-90" />
-                    </span>
-                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-white border border-ink/20 text-[#003087] font-display font-black text-[10px] italic">PayPal</span>
-                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-[#5A31F4] text-white font-display font-black text-[10px]">shop</span>
-                    <span className="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-[#1A1F71] text-white font-display font-black text-[10px] italic">VISA</span>
-                  </div>
+                  <PaymentIcons className="pt-1" />
                 </div>
               </div>
             </div>
