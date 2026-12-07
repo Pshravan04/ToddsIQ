@@ -739,6 +739,75 @@ export default function Product() {
                   </div>
                 )}
 
+                {/* Bundle & Save (Quantity Breaks) */}
+                <div className="pt-2 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-ink flex items-center gap-1.5">
+                      <span className="material-symbols-outlined text-coral text-base">redeem</span>
+                      Bundle &amp; Save
+                    </span>
+                    <span className="text-[11px] font-bold text-teal bg-teal/10 px-2.5 py-0.5 rounded-full border border-teal/30">
+                      Up to 25% OFF
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2">
+                    {[
+                      { count: 1, title: 'Buy 1', subtitle: 'Standard Pack', discount: 0, badge: null },
+                      { count: 2, title: 'Buy 2', subtitle: 'Sibling / Gift Duo • Save 15%', discount: 0.15, badge: 'MOST POPULAR' },
+                      { count: 3, title: 'Buy 3', subtitle: 'Family Playroom Pack • Save 25%', discount: 0.25, badge: 'BEST VALUE' },
+                    ].map(tier => {
+                      const isActive = qty === tier.count;
+                      const originalTotal = finalPrice * tier.count;
+                      const discountedTotal = originalTotal * (1 - tier.discount);
+                      return (
+                        <button
+                          key={tier.count}
+                          type="button"
+                          onClick={() => setQty(tier.count)}
+                          className={`relative w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-coral/5 border-coral shadow-[3px_3px_0px_#1E2A38]'
+                              : 'bg-white border-ink/20 hover:border-ink'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                              isActive ? 'border-coral bg-coral' : 'border-ink/30 bg-white'
+                            }`}>
+                              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="font-display font-extrabold text-sm text-ink">{tier.title}</span>
+                                {tier.badge && (
+                                  <span className={`text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                                    tier.count === 2
+                                      ? 'bg-marigold text-ink border-ink/20'
+                                      : 'bg-coral text-white border-coral'
+                                  }`}>
+                                    {tier.badge}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[11px] font-medium text-ink-muted truncate">{tier.subtitle}</p>
+                            </div>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <div className="font-display font-black text-sm sm:text-base text-ink">
+                              {formatPrice(discountedTotal)}
+                            </div>
+                            {tier.discount > 0 && (
+                              <div className="text-[11px] text-ink-muted line-through font-semibold">
+                                {formatPrice(originalTotal)}
+                              </div>
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {/* Qty & Add to Cart CTA */}
                 <div className="flex flex-col gap-3 pt-2">
                   <div className="flex items-center gap-3">

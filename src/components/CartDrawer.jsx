@@ -1,137 +1,288 @@
+import { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
+import { getProducts } from '../services/shopify/products';
+import PaymentIcons from './PaymentIcons';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function CartDrawer({ open, onClose }) {
-  const { cartItems, cartTotal, updateQty, removeItem, setIsCartOpen, checkoutUrl, loading } = useCart();
+  const { cartItems, cartTotal, addItem, updateQty, removeItem, checkoutUrl, loading } = useCart();
   const { formatPrice } = useCurrency();
+
   const FREE_SHIPPING = 50;
-  const progress = Math.min((cartTotal / FREE_SHIPPING) * 100, 100);
-  const remaining = Math.max(FREE_SHIPPING - cartTotal, 0);
+  const FREE_GIFT_TIER = 85;
+  const progress = Math.min((cartTotal / FREE_GIFT_TIER) * 100, 100);
+  const remainingShipping = Math.max(FREE_SHIPPING - cartTotal, 0);
+  const remainingGift = Math.max(FREE_GIFT_TIER - cartTotal, 0);
+
+  // Kaching-style cart reservation countdown (10 minutes)
+  const [secondsLeft, setSecondsLeft] = useState(599);
+  useEffect(() => {
+    if (!open || cartItems.length === 0) return;
+    const timer = setInterval(() => {
+      setSecondsLeft(prev => (prev > 0 ? prev - 1 : 599));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [open, cartItems.length]);
+
+  const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const secs = String(secondsLeft % 60).padStart(2, '0');
+
+  // In-cart upsells
+  const [upsells, setUpsells] = useState([]);
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    async function loadUpsells() {
+      try {
+        const all = await getProducts();
+        if (cancelled || !Array.isArray(all)) return;
+        const inCartTitles = new Set(cartItems.map(ci => (ci.title || '').toLowerCase()));
+        const inCartIds = new Set(cartItems.map(ci => ci.variantId).filter(Boolean));
+        const filtered = all
+          .filter(p => {
+            if (!p) return false;
+            const firstVar = p.variants?.[0]?.id;
+            return !inCartTitles.has((p.title || '').toLowerCase()) && (!firstVar || !inCartIds.has(firstVar));
+          })
+          .slice(0, 3);
+        setUpsells(filtered);
+      } catch {
+        // Ignore upsell fetch errors
+      }
+    }
+    loadUpsells();
+    return () => { cancelled = true; };
+  }, [open, cartItems]);
+
+  // Order note toggle
+  const [showNote, setShowNote] = useState(false);
+  const [orderNote, setOrderNote] = useState('');
 
   return (
     <AnimatePresence>
       {open && (
         <>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
             className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-[2000]"
           />
-          <motion.aside 
+          <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed top-0 right-0 h-full w-[95vw] max-w-[420px] bg-canvas z-[2001] shadow-2xl flex flex-col border-l-2 border-ink"
-            role="dialog" 
-            aria-modal="true" 
+            className="fixed top-0 right-0 h-full w-[95vw] max-w-[440px] bg-canvas z-[2001] shadow-2xl flex flex-col border-l-2 border-ink"
+            role="dialog"
+            aria-modal="true"
             aria-label="Shopping cart"
           >
-            <div className="flex items-center justify-between p-6 border-b-2 border-ink bg-canvas z-10">
-              <span className="font-display text-2xl font-bold text-ink">Your Bag 🛍️</span>
-              <button className="w-10 h-10 rounded-full hover:bg-[#EAE5D9] flex items-center justify-center transition-colors" onClick={onClose} aria-label="Close cart">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M18 6 6 18M6 6l12 12"/>
+            {/* Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b-2 border-ink bg-canvas z-10">
+              <div className="flex items-center gap-2">
+                <span className="font-display text-xl sm:text-2xl font-bold text-ink">Your Bag 🛍️</span>
+                {cartItems.length > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-coral text-white font-display font-bold text-xs border border-ink">
+                    {cartItems.reduce((sum, i) => sum + (Number(i.qty) || 1), 0)}
+                  </span>
+                )}
+              </div>
+              <button
+                className="w-9 h-9 rounded-full hover:bg-[#EAE5D9] flex items-center justify-center transition-colors"
+                onClick={onClose}
+                aria-label="Close cart"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M18 6 6 18M6 6l12 12" />
                 </svg>
               </button>
             </div>
 
-            <div className="p-4 bg-teal/10 border-b-2 border-teal flex flex-col gap-2">
-              <p className="text-sm font-bold text-teal text-center">
-                {remaining > 0
-                  ? `Add ${formatPrice(remaining)} more for FREE shipping! 🚚`
-                  : '🎉 You unlocked free shipping!'}
+            {/* Reservation Countdown Banner */}
+            {cartItems.length > 0 && (
+              <div className="px-4 py-2 bg-marigold/35 border-b border-ink/15 text-center text-xs font-bold text-ink flex items-center justify-center gap-1.5">
+                <span className="material-symbols-outlined text-sm text-coral">timer</span>
+                <span>Your cart is reserved for <strong className="font-display text-coral">{mins}:{secs}</strong></span>
+              </div>
+            )}
+
+            {/* Tiered Reward Progress Bar */}
+            <div className="px-4 py-3 bg-teal/10 border-b-2 border-teal flex flex-col gap-2">
+              <p className="text-xs sm:text-sm font-bold text-ink text-center">
+                {remainingShipping > 0
+                  ? `Add ${formatPrice(remainingShipping)} more for FREE shipping 🚚`
+                  : remainingGift > 0
+                    ? `Free shipping unlocked! Add ${formatPrice(remainingGift)} for VIP Gift Wrap 🎁`
+                    : '🎉 All rewards unlocked: Free Shipping + VIP Gift Wrap!'}
               </p>
-              <div className="h-2 bg-teal/20 rounded-full overflow-hidden">
-                <motion.div 
+              <div className="relative h-2.5 bg-teal/20 rounded-full overflow-hidden border border-teal/30">
+                <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                  className="h-full bg-teal rounded-full" 
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className="h-full bg-teal rounded-full"
                 />
+              </div>
+              <div className="flex justify-between text-[10px] font-bold text-ink-muted">
+                <span>$0</span>
+                <span className={remainingShipping === 0 ? 'text-teal font-extrabold' : ''}>🚚 $50 Free Ship</span>
+                <span className={remainingGift === 0 ? 'text-teal font-extrabold' : ''}>🎁 $85 Gift Wrap</span>
               </div>
             </div>
 
-            <div className={`flex-1 overflow-y-auto p-6 flex flex-col gap-6 ${loading ? 'opacity-50 pointer-events-none' : ''}`}>
+            {/* Scrollable Items + Upsells */}
+            <div className={`flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 ${loading ? 'opacity-50 pointer-events-none' : ''}`}>
               {cartItems.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full text-ink/60 gap-4 mt-12">
+                <div className="flex flex-col items-center justify-center h-full text-ink/60 gap-3 py-10">
                   <span className="material-symbols-outlined text-6xl opacity-50">shopping_bag</span>
-                  <p className="font-display text-xl font-bold">Your bag is empty</p>
-                  <p className="text-sm">Add some toys to get started!</p>
-                  <button onClick={onClose} className="mt-4 px-6 py-3 rounded-full bg-[#EAE5D9] text-ink font-bold hover:bg-[#D5D0C4] transition-colors border-2 border-ink shadow-[2px_2px_0px_#1E2A38]">
+                  <p className="font-display text-xl font-bold text-ink">Your bag is empty</p>
+                  <p className="text-sm text-center">Add some screen-free toys to unlock free shipping!</p>
+                  <button
+                    onClick={onClose}
+                    className="mt-2 px-6 py-3 rounded-full bg-marigold text-ink font-display font-bold hover:opacity-90 transition-all border-2 border-ink shadow-[2px_2px_0px_#1E2A38]"
+                  >
                     Start Shopping
                   </button>
                 </div>
               ) : (
-                cartItems.map((item, i) => (
-                  <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                    key={item.id} 
-                    className="flex gap-4 p-4 bg-white rounded-3xl border-2 border-ink shadow-[3px_3px_0px_#1E2A38]"
-                  >
-                    <div className="w-24 h-24 rounded-2xl bg-[#F4F1EA] overflow-hidden border-2 border-ink flex-shrink-0">
-                      <img className="w-full h-full object-cover" src={item.thumbnail || item.image} alt={item.title || item.name} />
-                    </div>
-                    <div className="flex flex-col flex-1">
-                      <div className="flex justify-between items-start gap-2">
-                        <p className="font-bold text-ink text-sm leading-tight">{item.title || item.name}</p>
-                        <button onClick={() => removeItem(item.id)} className="text-ink/50 hover:text-coral transition-colors" aria-label="Remove">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                <>
+                  {cartItems.map((item, i) => (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.04 }}
+                      key={item.id}
+                      className="flex gap-3.5 p-3.5 bg-white rounded-2xl border-2 border-ink shadow-[3px_3px_0px_#1E2A38]"
+                    >
+                      <div className="w-20 h-20 rounded-xl bg-[#F4F1EA] overflow-hidden border-2 border-ink flex-shrink-0">
+                        <img className="w-full h-full object-cover" src={item.thumbnail || item.image} alt={item.title || item.name} />
+                      </div>
+                      <div className="flex flex-col flex-1 min-w-0">
+                        <div className="flex justify-between items-start gap-2">
+                          <p className="font-display font-bold text-ink text-sm leading-tight truncate">{item.title || item.name}</p>
+                          <button onClick={() => removeItem(item.id)} className="text-ink/50 hover:text-coral transition-colors shrink-0" aria-label="Remove">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M18 6 6 18M6 6l12 12" />
+                            </svg>
+                          </button>
+                        </div>
+                        {item.variantTitle && item.variantTitle !== 'Default Title' && (
+                          <p className="text-xs text-ink/60 mt-0.5 truncate">{item.variantTitle}</p>
+                        )}
+                        <div className="mt-auto pt-2 flex items-center justify-between">
+                          <div className="flex items-center gap-2 bg-[#F4F1EA] border-2 border-ink rounded-full px-2 py-0.5">
+                            <button
+                              className="w-5 h-5 flex items-center justify-center rounded-full hover:bg-white text-ink transition-colors font-bold text-sm"
+                              onClick={() => updateQty(item.id, (Number(item.qty) || 1) - 1)}
+                              aria-label="Decrease quantity"
+                            >
+                              −
+                            </button>
+                            <span className="text-xs font-bold w-4 text-center">{Math.max(Number(item.qty) || 1, 1)}</span>
+                            <button
+                              className="w-5 h-5 flex items-center justify-center rounded-full hover:bg-white text-ink transition-colors font-bold text-sm"
+                              onClick={() => updateQty(item.id, (Number(item.qty) || 1) + 1)}
+                              aria-label="Increase quantity"
+                            >
+                              +
+                            </button>
+                          </div>
+                          <div className="font-display font-bold text-base text-ink">
+                            {formatPrice((Number(item.price) || 0) * Math.max(Number(item.qty) || 1, 1))}
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+
+                  {/* Order / Gift Note */}
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowNote(prev => !prev)}
+                      className="text-xs font-bold text-ink-muted hover:text-ink flex items-center gap-1.5 transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-sm">edit_note</span>
+                      <span>{showNote ? 'Hide gift / order note' : 'Add gift or order note'}</span>
+                    </button>
+                    {showNote && (
+                      <textarea
+                        rows={2}
+                        value={orderNote}
+                        onChange={e => setOrderNote(e.target.value)}
+                        placeholder="Write a gift message or delivery note..."
+                        className="mt-2 w-full rounded-xl border-2 border-ink/25 focus:border-ink bg-white px-3 py-2 text-xs text-ink outline-none resize-none"
+                      />
+                    )}
+                  </div>
+                </>
+              )}
+
+              {/* In-Cart Upsells */}
+              {upsells.length > 0 && (
+                <div className="pt-3 border-t border-ink/15">
+                  <p className="font-display font-extrabold text-xs uppercase tracking-wider text-ink mb-2.5 flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-coral text-sm">auto_awesome</span>
+                    Complete Your Playroom
+                  </p>
+                  <div className="space-y-2">
+                    {upsells.map(up => (
+                      <div
+                        key={up.id || up.handle}
+                        className="flex items-center gap-3 p-2.5 rounded-2xl bg-white border-2 border-ink/15 hover:border-ink transition-colors"
+                      >
+                        <img
+                          src={up.thumbnail || up.images?.[0]}
+                          alt={up.title}
+                          className="w-12 h-12 rounded-xl object-cover border border-ink/15 shrink-0 bg-[#F4F1EA]"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="font-display font-bold text-xs text-ink truncate">{up.title}</p>
+                          <p className="text-xs font-extrabold text-coral">{formatPrice(up.price)}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => addItem(up, 1)}
+                          className="px-3 py-1.5 rounded-xl bg-marigold hover:opacity-90 border-2 border-ink font-display font-bold text-xs text-ink shadow-[2px_2px_0px_#1E2A38] active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all shrink-0"
+                        >
+                          + Add
                         </button>
                       </div>
-                      {item.variantTitle && item.variantTitle !== 'Default Title' && <p className="text-xs text-ink/60 mt-1">{item.variantTitle}</p>}
-                      <div className="mt-auto flex items-center justify-between">
-                        <div className="flex items-center gap-3 bg-[#F4F1EA] border-2 border-ink rounded-full px-2 py-1">
-                          <button className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-white text-ink transition-colors font-bold" onClick={() => updateQty(item.id, (Number(item.qty) || 1) - 1)} aria-label="Decrease quantity">−</button>
-                          <span className="text-sm font-bold w-4 text-center">{Math.max(Number(item.qty) || 1, 1)}</span>
-                          <button className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-white text-ink transition-colors font-bold" onClick={() => updateQty(item.id, (Number(item.qty) || 1) + 1)} aria-label="Increase quantity">+</button>
-                        </div>
-                        <div className="font-display font-bold text-lg text-ink">
-                          {formatPrice((Number(item.price) || 0) * Math.max(Number(item.qty) || 1, 1))}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
 
-            <div className="p-6 border-t-2 border-ink bg-canvas">
-              <div className="flex justify-between items-center mb-4">
-                <span className="font-bold text-ink text-lg">Subtotal</span>
-                <span className="font-display font-bold text-2xl text-ink">{formatPrice(cartTotal)}</span>
+            {/* Footer */}
+            <div className="p-4 sm:p-5 border-t-2 border-ink bg-canvas space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-ink text-base sm:text-lg">Subtotal</span>
+                <span className="font-display font-black text-xl sm:text-2xl text-ink">{formatPrice(cartTotal)}</span>
               </div>
-              <p className="text-xs text-ink/60 text-center mb-4">Taxes and shipping calculated at checkout</p>
-              
-              <div className="flex flex-col gap-3">
+
+              <div className="flex flex-col gap-2">
                 {cartItems.length > 0 && checkoutUrl ? (
-                  <a 
+                  <a
                     href={checkoutUrl}
-                    className={`w-full py-4 bg-coral text-canvas rounded-2xl font-display font-bold text-lg border-2 border-ink shadow-[4px_4px_0px_#1E2A38] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#1E2A38] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 ${loading ? 'opacity-50 pointer-events-none' : ''}`}
+                    className={`w-full py-3.5 bg-coral text-canvas rounded-2xl font-display font-bold text-base sm:text-lg border-2 border-ink shadow-[4px_4px_0px_#1E2A38] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#1E2A38] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 ${loading ? 'opacity-50 pointer-events-none' : ''}`}
                   >
-                    {loading ? 'Updating...' : 'Checkout'} <span className="material-symbols-outlined text-xl">arrow_forward</span>
+                    {loading ? 'Updating...' : 'Secure Checkout'} <span className="material-symbols-outlined text-xl">arrow_forward</span>
                   </a>
                 ) : (
-                  <button 
-                    disabled 
-                    className="w-full py-4 bg-ink/10 text-ink/40 rounded-2xl font-display font-bold text-lg border-2 border-ink/20 flex items-center justify-center"
+                  <button
+                    disabled
+                    className="w-full py-3.5 bg-ink/10 text-ink/40 rounded-2xl font-display font-bold text-base sm:text-lg border-2 border-ink/20 flex items-center justify-center"
                   >
-                    Checkout
+                    Secure Checkout
                   </button>
                 )}
-                
-                <button 
-                  className="w-full py-4 bg-transparent text-ink rounded-2xl font-display font-bold border-2 border-transparent hover:border-ink transition-all" 
-                  onClick={onClose}
-                >
-                  Continue Shopping
-                </button>
               </div>
+
+              <PaymentIcons className="pt-0.5" />
             </div>
           </motion.aside>
         </>
