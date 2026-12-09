@@ -97,10 +97,10 @@ p{max-width:68ch;color:var(--text-secondary);}
 /* 4. Buttons */
 .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-body);font-weight:600;font-size:.9375rem;padding:.8125rem 1.75rem;border-radius:var(--r-sm);border:2px solid transparent;white-space:nowrap;cursor:pointer;transition:background var(--t-normal),color var(--t-normal),transform var(--t-bounce),box-shadow var(--t-normal);text-decoration:none;}
 .btn:active{transform:scale(.97);}
-.btn-primary{background:var(--marker-coral);color:#fff;border-color:var(--marker-coral);}
-.btn-primary:hover{background:var(--marker-coral-dk);border-color:var(--marker-coral-dk);box-shadow:0 6px 20px rgba(255,97,84,.35);transform:translateY(-2px);}
-.btn-secondary{background:var(--ink-navy);color:#fff;border-color:var(--ink-navy);}
-.btn-secondary:hover{background:var(--bg-dark-2);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.btn-primary{background:#D62839;color:#fff;border-color:#1E2A38;box-shadow:0 4px 14px rgba(214,40,57,.28);}
+.btn-primary:hover{background:#1B5E3A;border-color:#F4B942;box-shadow:0 6px 20px rgba(27,94,58,.35);transform:translateY(-2px);}
+.btn-secondary{background:#1B5E3A;color:#fff;border-color:#1E2A38;}
+.btn-secondary:hover{background:#D62839;transform:translateY(-2px);box-shadow:var(--shadow-md);}
 .btn-outline{background:transparent;color:var(--ink-navy);border-color:rgba(30,42,56,.3);}
 .btn-outline:hover{background:var(--ink-navy);color:#fff;transform:translateY(-2px);}
 .btn-light{background:white;color:var(--marker-coral);border-color:white;}
@@ -108,8 +108,8 @@ p{max-width:68ch;color:var(--text-secondary);}
 .btn-lg{padding:1.0625rem 2.25rem;font-size:1.0625rem;border-radius:var(--r-md);}
 .btn-sm{padding:.5rem 1rem;font-size:.8125rem;}
 
-/* 5. Announcement Bar */
-.announcement-bar{background:var(--ink-navy);color:#fff;font-size:.8125rem;font-weight:500;overflow:hidden;line-height:1;position:relative;width:100%;user-select:none;-webkit-user-select:none;}
+/* 5. Announcement Bar (Christmas Edition) */
+.announcement-bar{background:linear-gradient(90deg, #1B5E3A 0%, #154A2E 50%, #1B5E3A 100%);color:#fff;font-size:.8125rem;font-weight:500;overflow:hidden;line-height:1;position:relative;width:100%;user-select:none;-webkit-user-select:none;border-bottom:2px solid #F4B942;}
 .announcement-desktop-track{display:none;}
 @media(min-width:768px){.announcement-desktop-track{display:block;width:100%;overflow:hidden;}}
 .announcement-track{display:flex;width:max-content;flex-wrap:nowrap;will-change:transform;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);animation:marquee 20s linear infinite;}
@@ -251,8 +251,9 @@ header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);borde
 }
 .mega-interest-icon{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
 .nav-actions{display:flex;align-items:center;gap:.25rem;margin-left:auto;}
-.nav-icon{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);color:var(--text-secondary);transition:color var(--t-fast),background var(--t-fast);border:none;background:transparent;}
+.nav-icon{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);color:var(--ink-navy);transition:color var(--t-fast),background var(--t-fast);border:none;background:transparent;}
 .nav-icon:hover{color:var(--ink-navy);background:var(--bg-subtle);}
+.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;user-select:none;}
 .cart-badge{position:absolute;top:3px;right:3px;min-width:18px;height:18px;background:var(--marker-coral);color:#fff;font-size:.65rem;font-weight:700;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1;}
 
 /* 7. Hero */
@@ -536,3 +537,88 @@ header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);borde
 
 /* 28. Utils */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}
+
+/* 29. Christmas Snowfall */
+@keyframes christmas-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 108vh, 0) rotate(360deg);
+  }
+}
+
+.christmas-snowflake {
+  position: absolute;
+  top: -5vh;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(30, 42, 56, 0.22);
+  animation-name: christmas-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowfall {
+    display: none;
+  }
+}
+
+/* 30. Christmas String Lights */
+@keyframes christmas-twinkle-odd {
+  0%, 100% { opacity: 1; transform: scale(1); filter: brightness(1.15); }
+  50% { opacity: 0.45; transform: scale(0.92); filter: brightness(0.75); }
+}
+
+@keyframes christmas-twinkle-even {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); filter: brightness(0.75); }
+  50% { opacity: 1; transform: scale(1); filter: brightness(1.15); }
+}
+
+.christmas-bulb-odd {
+  animation: christmas-twinkle-odd 1.8s ease-in-out infinite;
+}
+
+.christmas-bulb-even {
+  animation: christmas-twinkle-even 1.8s ease-in-out infinite;
+}
+
+.christmas-candy-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #D62839 0px,
+    #D62839 8px,
+    #FBF8F2 8px,
+    #FBF8F2 14px,
+    #1B5E3A 14px,
+    #1B5E3A 22px,
+    #FBF8F2 22px,
+    #FBF8F2 28px
+  );
+}
+
+.christmas-btn-glow {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 3px 3px 0px #1E2A38, 0 0 0 2px rgba(244, 185, 66, 0.45);
+}
+
+.christmas-btn-glow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.christmas-btn-glow:hover::after {
+  left: 130%;
+}

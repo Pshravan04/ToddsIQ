@@ -3,6 +3,7 @@ import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { getProducts } from '../services/shopify/products';
 import PaymentIcons from './PaymentIcons';
+import { CandyStripeBar } from './ChristmasDecor';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function CartDrawer({ open, onClose }) {
@@ -75,17 +76,18 @@ export default function CartDrawer({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed top-0 right-0 h-full w-[95vw] max-w-[440px] bg-canvas z-[2001] shadow-2xl flex flex-col border-l-2 border-ink"
+            className="fixed top-0 right-0 h-full w-[95vw] max-w-[440px] bg-canvas z-[2001] shadow-2xl flex flex-col border-l-2 border-pine"
             role="dialog"
             aria-modal="true"
             aria-label="Shopping cart"
           >
+            <CandyStripeBar />
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b-2 border-ink bg-canvas z-10">
               <div className="flex items-center gap-2">
                 <span className="font-display text-xl sm:text-2xl font-bold text-ink">Your Bag 🛍️</span>
                 {cartItems.length > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-coral text-white font-display font-bold text-xs border border-ink">
+                  <span className="px-2 py-0.5 rounded-full bg-holly text-white font-display font-bold text-xs border border-ink">
                     {cartItems.reduce((sum, i) => sum + (Number(i.qty) || 1), 0)}
                   </span>
                 )}
@@ -105,12 +107,12 @@ export default function CartDrawer({ open, onClose }) {
             {cartItems.length > 0 && (
               <div className="px-4 py-2 bg-marigold/35 border-b border-ink/15 text-center text-xs font-bold text-ink flex items-center justify-center gap-1.5">
                 <span className="material-symbols-outlined text-sm text-coral">timer</span>
-                <span>Your cart is reserved for <strong className="font-display text-coral">{mins}:{secs}</strong></span>
+                <span>Your cart is reserved for <strong className="font-display text-holly">{mins}:{secs}</strong></span>
               </div>
             )}
 
             {/* Tiered Reward Progress Bar */}
-            <div className="px-4 py-3 bg-teal/10 border-b-2 border-teal flex flex-col gap-2">
+            <div className="px-4 py-3 bg-pine/10 border-b-2 border-pine flex flex-col gap-2">
               <p className="text-xs sm:text-sm font-bold text-ink text-center">
                 {remainingShipping > 0
                   ? `Add ${formatPrice(remainingShipping)} more for FREE shipping 🚚`
@@ -118,18 +120,18 @@ export default function CartDrawer({ open, onClose }) {
                     ? `Free shipping unlocked! Add ${formatPrice(remainingGift)} for VIP Gift Wrap 🎁`
                     : '🎉 All rewards unlocked: Free Shipping + VIP Gift Wrap!'}
               </p>
-              <div className="relative h-2.5 bg-teal/20 rounded-full overflow-hidden border border-teal/30">
+              <div className="relative h-2.5 bg-pine/20 rounded-full overflow-hidden border border-pine/30">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
                   transition={{ duration: 0.6, ease: 'easeOut' }}
-                  className="h-full bg-teal rounded-full"
+                  className="h-full bg-pine rounded-full"
                 />
               </div>
               <div className="flex justify-between text-[10px] font-bold text-ink-muted">
                 <span>$0</span>
-                <span className={remainingShipping === 0 ? 'text-teal font-extrabold' : ''}>🚚 $50 Free Ship</span>
-                <span className={remainingGift === 0 ? 'text-teal font-extrabold' : ''}>🎁 $85 Gift Wrap</span>
+                <span className={remainingShipping === 0 ? 'text-pine font-extrabold' : ''}>🚚 $50 Free Ship</span>
+                <span className={remainingGift === 0 ? 'text-pine font-extrabold' : ''}>🎁 $85 Gift Wrap</span>
               </div>
             </div>
 
@@ -142,7 +144,7 @@ export default function CartDrawer({ open, onClose }) {
                   <p className="text-sm text-center">Add some screen-free toys to unlock free shipping!</p>
                   <button
                     onClick={onClose}
-                    className="mt-2 px-6 py-3 rounded-full bg-marigold text-ink font-display font-bold hover:opacity-90 transition-all border-2 border-ink shadow-[2px_2px_0px_#1E2A38]"
+                    className="christmas-btn-glow mt-2 px-6 py-3 rounded-full bg-holly hover:bg-pine text-white font-display font-bold transition-all border-2 border-ink"
                   >
                     Start Shopping
                   </button>
@@ -246,7 +248,7 @@ export default function CartDrawer({ open, onClose }) {
                         <button
                           type="button"
                           onClick={() => addItem(up, 1)}
-                          className="px-3 py-1.5 rounded-xl bg-marigold hover:opacity-90 border-2 border-ink font-display font-bold text-xs text-ink shadow-[2px_2px_0px_#1E2A38] active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all shrink-0"
+                          className="px-3 py-1.5 rounded-xl bg-pine hover:bg-holly border-2 border-ink font-display font-bold text-xs text-white shadow-[2px_2px_0px_#1E2A38] active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all shrink-0"
                         >
                           + Add
                         </button>
@@ -268,7 +270,7 @@ export default function CartDrawer({ open, onClose }) {
                 {cartItems.length > 0 && checkoutUrl ? (
                   <a
                     href={checkoutUrl}
-                    className={`w-full py-3.5 bg-coral text-canvas rounded-2xl font-display font-bold text-base sm:text-lg border-2 border-ink shadow-[4px_4px_0px_#1E2A38] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#1E2A38] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 ${loading ? 'opacity-50 pointer-events-none' : ''}`}
+                    className={`christmas-btn-glow w-full py-3.5 bg-holly hover:bg-pine text-white rounded-2xl font-display font-bold text-base sm:text-lg border-2 border-ink hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 ${loading ? 'opacity-50 pointer-events-none' : ''}`}
                   >
                     {loading ? 'Updating...' : 'Secure Checkout'} <span className="material-symbols-outlined text-xl">arrow_forward</span>
                   </a>

@@ -5,6 +5,7 @@ import { getProducts } from '../services/shopify/products';
 import { getCollectionByHandle } from '../services/shopify/collections';
 import { ChevronRight, Filter, Frown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CandyStripeBar, HollyCorner } from '../components/ChristmasDecor';
 
 const COLLECTION_MAP = {
   'all': { 
@@ -252,15 +253,18 @@ export default function Collection() {
   return (
     <div className="w-full bg-canvas min-h-screen">
       {/* Banner */}
-      <div className="w-full bg-white pt-24 pb-16 border-b border-ink/10">
-        <div className="max-w-7xl mx-auto px-gutter text-center">
-          <nav className="flex justify-center items-center gap-2 text-xs font-bold tracking-widest text-ink/60 uppercase mb-6">
-            <Link to="/" className="hover:text-ink transition-colors">Home</Link>
+      <div className="w-full bg-frost pt-12 sm:pt-20 pb-10 sm:pb-16 border-b-2 border-pine/30 relative overflow-hidden">
+        <CandyStripeBar className="absolute top-0 left-0 right-0" />
+        <HollyCorner position="top-left" />
+        <HollyCorner position="top-right" />
+        <div className="max-w-7xl mx-auto px-gutter text-center relative z-10">
+          <nav className="flex justify-center items-center gap-2 text-xs font-bold tracking-widest text-ink/60 uppercase mb-4 sm:mb-6">
+            <Link to="/" className="hover:text-holly transition-colors">Home</Link>
             <ChevronRight size={14} className="text-ink/30" />
-            <span className="text-ink">{pageTitle}</span>
+            <span className="text-pine">{pageTitle}</span>
           </nav>
-          <h1 className="font-display text-5xl md:text-6xl text-ink leading-tight mb-4">{pageTitle}</h1>
-          {pageSub && <p className="text-lg text-ink/70 max-w-2xl mx-auto">{pageSub}</p>}
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl text-ink leading-tight mb-3 sm:mb-4">{pageTitle}</h1>
+          {pageSub && <p className="text-sm sm:text-lg text-ink/70 max-w-2xl mx-auto">{pageSub}</p>}
         </div>
       </div>
 
@@ -280,7 +284,7 @@ export default function Collection() {
                    }`}
                  >
                    {activeFilter === f && (
-                     <motion.div layoutId="filterPill" className="absolute inset-0 bg-coral rounded-full -z-10 border-2 border-ink" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />
+                     <motion.div layoutId="filterPill" className="absolute inset-0 bg-holly rounded-full -z-10 border-2 border-ink" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />
                    )}
                    {f}
                  </button>
@@ -321,7 +325,7 @@ export default function Collection() {
             <p className="text-ink/60 mb-6">
               Try removing filters or exploring our full collection.
             </p>
-            <Link to="/collections/all" className="inline-flex h-12 items-center justify-center rounded-xl bg-coral/20 text-canvas border-2 border-ink shadow-[4px_4px_0px_#1E2A38] px-8 font-bold hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">Shop All Toys</Link>
+            <Link to="/collections/all" className="inline-flex h-12 items-center justify-center rounded-xl bg-holly text-white border-2 border-ink shadow-[4px_4px_0px_#1E2A38] px-8 font-bold hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">Shop All Toys</Link>
           </div>
         )}
       </section>

@@ -3,6 +3,7 @@ import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { Star } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { CandyStripeBar } from './ChristmasDecor';
 
 export default function ProductCard({ product }) {
   const { addItem, setIsCartOpen } = useCart();
@@ -42,29 +43,31 @@ export default function ProductCard({ product }) {
       transition={{ duration: 0.5, type: "spring", bounce: 0.2 }}
       className="h-full flex flex-col"
     >
-      <Link to={`/products/${routeParam}`} className="bg-white rounded-3xl p-4 border border-ink/10 shadow-sm flex flex-col justify-between group hover:-translate-y-1 hover:shadow-card transition-all duration-300 cursor-pointer h-full relative">
-        <div className="space-y-4">
-          <div className="relative rounded-2xl overflow-hidden bg-canvas aspect-square">
+      <Link to={`/products/${routeParam}`} className="bg-white rounded-3xl overflow-hidden border-2 border-pine/25 hover:border-pine shadow-sm flex flex-col justify-between group hover:-translate-y-1 hover:shadow-card transition-all duration-300 cursor-pointer h-full relative">
+        <CandyStripeBar />
+        <div className="p-3 sm:p-4 flex flex-col justify-between flex-1">
+        <div className="space-y-3 sm:space-y-4">
+          <div className="relative rounded-2xl overflow-hidden bg-canvas aspect-square border border-pine/15">
             {/* Primary Image */}
             <img className="w-full h-full object-cover group-hover:opacity-0 transition-opacity duration-500 absolute inset-0 z-10" src={img} alt={displayTitle} loading="lazy" />
             {/* Hover Image */}
             <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 absolute inset-0 z-0" src={imgHover} alt={displayTitle} loading="lazy" />
             
             {displayBadge && (
-              <span className="absolute top-3 left-3 z-20 px-3 py-1.5 rounded-full bg-marigold text-ink border border-ink/10 text-xs font-bold tracking-wide uppercase shadow-sm">
+              <span className="absolute top-2.5 left-2.5 z-20 px-2.5 sm:px-3 py-1 rounded-full bg-holly text-white border border-ink/20 text-[10px] sm:text-xs font-bold tracking-wide uppercase shadow-sm">
                 {displayBadge}
               </span>
             )}
             
             {ageBand && (
-              <span className="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-white text-ink border border-ink/10 text-xs font-bold shadow-sm">
+              <span className="absolute top-2.5 right-2.5 z-20 px-2.5 sm:px-3 py-1 rounded-full bg-pine text-white border border-ink/20 text-[10px] sm:text-xs font-bold shadow-sm">
                 Ages {ageBand}
               </span>
             )}
             
             {/* Quick action button overlaid on hover */}
-            <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
-               <button onClick={handleCTA} className="w-[90%] py-2.5 rounded-xl bg-coral hover:bg-coral-fixed text-canvas font-display font-bold text-sm shadow-md hover:scale-[1.02] active:scale-95 transition-transform">
+            <div className="absolute inset-x-0 bottom-2.5 z-20 flex justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
+               <button onClick={handleCTA} className="w-[90%] py-2 sm:py-2.5 rounded-xl bg-pine hover:bg-holly text-white font-display font-bold text-xs sm:text-sm shadow-md hover:scale-[1.02] active:scale-95 transition-all border border-ink/20">
                  ADD TO CART
                </button>
             </div>
@@ -92,17 +95,18 @@ export default function ProductCard({ product }) {
             )}
           </div>
         </div>
-        <div className="pt-4 mt-4 border-t border-ink/10 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="pt-3 sm:pt-4 mt-3 sm:mt-4 border-t border-pine/15 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex flex-wrap items-baseline gap-1 flex-col shrink-0">
-            <span className="font-display text-lg sm:text-xl font-bold text-coral leading-none">{formatPrice(price)}</span>
+            <span className="font-display text-base sm:text-xl font-bold text-holly leading-none">{formatPrice(price)}</span>
             {compareAtPrice && <span className="text-[11px] sm:text-xs text-ink-muted line-through font-semibold">{formatPrice(compareAtPrice)}</span>}
           </div>
           <button 
             onClick={handleCTA}
-            className="px-3 sm:px-4 py-2 sm:py-2.5 bg-coral text-canvas font-label-md text-xs sm:text-sm font-bold rounded-xl border border-ink shadow-[2px_2px_0px_#1E2A38] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1E2A38] active:translate-y-[2px] active:translate-x-[2px] active:shadow-none transition-all text-center uppercase tracking-wide whitespace-nowrap shrink-0"
+            className="christmas-btn-glow px-3 sm:px-4 py-2 sm:py-2.5 bg-holly hover:bg-pine text-white font-label-md text-xs sm:text-sm font-bold rounded-xl border border-ink hover:-translate-y-0.5 active:translate-y-[2px] active:translate-x-[2px] active:shadow-none transition-all text-center uppercase tracking-wide whitespace-nowrap shrink-0"
           >
             Buy Now
           </button>
+        </div>
         </div>
       </Link>
     </motion.div>

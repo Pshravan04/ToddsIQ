@@ -8,6 +8,7 @@ import { useCurrency } from '../context/CurrencyContext';
 
 import VideoCarousel from '../components/VideoCarousel';
 import ProductCard from '../components/ProductCard';
+import { CandyStripeBar, HollyCorner } from '../components/ChristmasDecor';
 
 export default function Home() {
   const [quizAge, setQuizAge] = useState('3-5');
@@ -227,7 +228,7 @@ export default function Home() {
     <>
       <div className="flex flex-col w-full overflow-hidden">
 
-<FadeInUp><section className="relative w-full flex items-center overflow-hidden py-8 lg:py-10">
+<FadeInUp><section className="relative w-full min-h-[540px] md:min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden py-14 md:py-20 lg:py-24">
   {/* Background Image & Gradient Overlays */}
   <div className="absolute inset-0 z-0 bg-[#F4F1EA]">
     <video 
@@ -248,13 +249,13 @@ export default function Home() {
       
 
       {/* Kicker Badge */}
-      <div className="inline-flex items-center gap-2 self-start bg-transparent border border-[#d1d9e0] px-4 py-1.5 rounded-full text-[#0b3359] font-bold text-sm tracking-wide shadow-sm bg-white/30 backdrop-blur-sm">
+      <div className="inline-flex items-center gap-2 self-start border border-pine/30 px-4 py-1.5 rounded-full text-pine font-bold text-sm tracking-wide shadow-sm bg-white/80 backdrop-blur-sm">
         ⭐ Award-Winning Screen-Free STEM Toys
       </div>
 
       {/* Headline */}
       <h1 className="font-display-hero text-3xl md:text-4xl lg:text-5xl text-[#0b3359] font-black tracking-tight leading-tight">
-        Spark Brilliant Minds With <span className="text-[#f58f29] relative inline-block z-10">100% Screen-Free<svg className="absolute -bottom-1 left-0 w-full h-3 text-[#fcd5a0] -z-10" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0,15 C50,0 150,0 200,15" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round"/></svg></span> Play.
+        Spark Brilliant Minds With <span className="text-holly relative inline-block z-10">100% Screen-Free<svg className="absolute -bottom-1 left-0 w-full h-3 text-holiday-gold/60 -z-10" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0,15 C50,0 150,0 200,15" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round"/></svg></span> Play.
       </h1>
 
       {/* Description */}
@@ -280,11 +281,12 @@ export default function Home() {
 
       {/* Buttons */}
       <div className="flex flex-wrap items-center gap-3 pt-1">
-        <Link className="px-5 py-2.5 bg-coral text-canvas rounded-xl border-2 border-ink font-label-lg text-sm shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1E2A38] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center gap-2" to="/collections/best-sellers">
+        <Link className="christmas-btn-glow px-6 py-3 bg-holly hover:bg-pine text-white rounded-xl border-2 border-ink font-label-lg text-sm active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center gap-2" to="/collections/best-sellers">
+          <span className="text-holiday-gold">✦</span>
           <span>Shop Now</span>
           <span className="material-symbols-outlined text-base">arrow_forward</span>
         </Link>
-        <Link className="px-5 py-2.5 bg-transparent text-[#0b3359] rounded-xl border-2 border-[#0b3359] font-label-lg text-sm font-bold shadow-sm hover:bg-white/50 backdrop-blur-sm transition-all flex items-center gap-2" to="/collections">
+        <Link className="px-5 py-3 bg-white/90 text-pine rounded-xl border-2 border-pine font-label-lg text-sm font-bold shadow-[3px_3px_0px_#1B5E3A] hover:bg-frost hover:-translate-y-0.5 backdrop-blur-sm transition-all flex items-center gap-2" to="/collections">
           <span>🧩</span>
           <span>Take the 30s Toy Quiz</span>
         </Link>
@@ -311,7 +313,7 @@ export default function Home() {
   </div>
 </section></FadeInUp>
 
-<FadeInUp><section className="w-full bg-[#F4F1EA]-high border-y-2 border-ink py-space-xl">
+<FadeInUp><section className="w-full bg-frost border-y-2 border-ink py-space-xl">
   <div className="max-w-7xl mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
     <div className="flex flex-col items-center text-center gap-2">
       <span className="text-3xl">👁️</span>
@@ -349,14 +351,17 @@ export default function Home() {
 </div>
 <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
 
-<div className="group bg-[#F4F1EA]-lowest rounded-3xl p-space-lg border-2 border-ink shadow-[5px_5px_0px_#1E2A38] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1E2A38] transition-all flex flex-col justify-between">
+<div className="group bg-white rounded-3xl overflow-hidden border-2 border-pine/40 shadow-[5px_5px_0px_#1E2A38] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1E2A38] transition-all flex flex-col justify-between relative">
+<CandyStripeBar />
+<HollyCorner position="top-right" />
+<div className="p-space-lg flex flex-col justify-between flex-1">
 <div className="space-y-space-md">
 <div className="flex justify-between items-center">
-<span className="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold border border-ink">
+<span className="px-3 py-1 rounded-full bg-pine text-white font-label-sm text-label-sm font-bold border border-ink">
                 Ages 1–3
               </span>
 </div>
-<div className="h-44 rounded-2xl bg-[#F4F1EA]-low overflow-hidden relative border border-outline-variant">
+<div className="h-44 rounded-2xl bg-[#F4F1EA] overflow-hidden relative border border-pine/20">
 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A toddler sitting at a low blonde wood Montessori sensory table grasping pastel wooden nesting blocks and soft textured silicone stacking toys under clean diffused daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdncwwO8LdzpCjcM_8f54wBrSVuoAmdBlSyj7qvd2FTVra_sFR5AqaEr8WaAM5enVg7iyLnYRGQZ1NksEuqSOk2qf_DYkm3VAZY1Yz5jTaqCfm3YF46u1w0clbaCiZem6LA-cUqGgnPTbi-q_kKOblCaUq8EZGpL2zDbjfH3h9_tcKbKJqF1KkpZABJ9W4cQEH8ym-cAV4D_wbVRvcUTIOkN8ATeaDYBPgPmsoRme8KLqhdlho1AS5CA"/>
 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent"></div>
 <div className="absolute bottom-3 left-3 text-canvas">
@@ -368,20 +373,24 @@ export default function Home() {
 <p className="font-body-sm text-body-sm text-ink-variant mt-1">Sensory exploration, first strokes, tactile discovery, grasp &amp; soft nesting geometry.</p>
 </div>
 </div>
-<Link className="mt-space-lg w-full py-2.5 bg-[#0b3359] hover:bg-[#0b3359]/90 text-canvas text-center font-label-md text-label-md rounded-xl border border-ink shadow-[2px_2px_0px_#1E2A38] transition-colors flex items-center justify-center gap-1" to="/collections/toddler">
+<Link className="mt-space-lg w-full py-2.5 bg-pine hover:bg-holly text-white text-center font-label-md text-label-md rounded-xl border border-ink shadow-[2px_2px_0px_#1E2A38] transition-colors flex items-center justify-center gap-1" to="/collections/toddler">
 <span className="">Shop Ages 1–3</span>
 <span className="material-symbols-outlined text-sm">arrow_forward</span>
 </Link>
 </div>
+</div>
 
-<div className="group bg-[#F4F1EA]-lowest rounded-3xl p-space-lg border-2 border-ink shadow-[5px_5px_0px_#1E2A38] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1E2A38] transition-all flex flex-col justify-between">
+<div className="group bg-white rounded-3xl overflow-hidden border-2 border-holly/40 shadow-[5px_5px_0px_#1E2A38] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1E2A38] transition-all flex flex-col justify-between relative">
+<CandyStripeBar />
+<HollyCorner position="top-right" />
+<div className="p-space-lg flex flex-col justify-between flex-1">
 <div className="space-y-space-md">
 <div className="flex justify-between items-center">
-<span className="px-3 py-1 rounded-full bg-coral text-canvas font-label-sm text-label-sm font-bold border border-ink">
+<span className="px-3 py-1 rounded-full bg-holly text-white font-label-sm text-label-sm font-bold border border-ink">
                 Ages 3–5
               </span>
 </div>
-<div className="h-44 rounded-2xl bg-[#F4F1EA]-low overflow-hidden relative border border-outline-variant">
+<div className="h-44 rounded-2xl bg-[#F4F1EA] overflow-hidden relative border border-holly/20">
 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A focused 4-year-old child and smiling mother collaborating with a pastel pink smart drawing machine on a sunlit wooden craft table, tracing lines with washable pens beside illustrated word flashcards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgSoyDMhkUpIS3bFZZWFyz5m9QcC7QYTnNcI184BzgckUZctEFnqyDbwK0nn5u97TX_xrjDbBhoJg0d_CbmNQWmhW10cQrsjYTLEzOonX2RZgLFIiSsvXIHNK8hev9D3Bu3wQYQlbRTvOJ1nOW66FtmaGydIVx0qPtlY-u0u93TJe2QP_5olPfUjI1w9W-SLMYwsul5-DkmhVGwvsbQqRnFmq7xrapCpczxa-icY-U_JC5SnowUlh_dw"/>
 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent"></div>
 <div className="absolute bottom-3 left-3 text-canvas">
@@ -393,20 +402,24 @@ export default function Home() {
 <p className="font-body-sm text-body-sm text-ink-variant mt-1">Guided drawing mentors, early phonics mastery, spatial logic, and snap track engineering.</p>
 </div>
 </div>
-<Link className="mt-space-lg w-full py-2.5 bg-[#0b3359] hover:bg-[#0b3359]/90 text-canvas text-center font-label-md text-label-md rounded-xl border border-ink shadow-[2px_2px_0px_#1E2A38] transition-colors flex items-center justify-center gap-1" to="/collections/preschool">
+<Link className="mt-space-lg w-full py-2.5 bg-holly hover:bg-pine text-white text-center font-label-md text-label-md rounded-xl border border-ink shadow-[2px_2px_0px_#1E2A38] transition-colors flex items-center justify-center gap-1" to="/collections/preschool">
 <span className="">Shop Ages 3–5</span>
 <span className="material-symbols-outlined text-sm">arrow_forward</span>
 </Link>
 </div>
+</div>
 
-<div className="group bg-[#F4F1EA]-lowest rounded-3xl p-space-lg border-2 border-ink shadow-[5px_5px_0px_#1E2A38] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1E2A38] transition-all flex flex-col justify-between">
+<div className="group bg-white rounded-3xl overflow-hidden border-2 border-pine/40 shadow-[5px_5px_0px_#1E2A38] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1E2A38] transition-all flex flex-col justify-between relative">
+<CandyStripeBar />
+<HollyCorner position="top-right" />
+<div className="p-space-lg flex flex-col justify-between flex-1">
 <div className="space-y-space-md">
 <div className="flex justify-between items-center">
-<span className="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold border border-ink">
+<span className="px-3 py-1 rounded-full bg-pine text-white font-label-sm text-label-sm font-bold border border-ink">
                 Ages 5+
               </span>
 </div>
-<div className="h-44 rounded-2xl bg-[#F4F1EA]-low overflow-hidden relative border border-outline-variant">
+<div className="h-44 rounded-2xl bg-[#F4F1EA] overflow-hidden relative border border-pine/20">
 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="An older child building an intricate three-dimensional kinetic magnetic track system with climbing cars and suspension loops across a hardwood room floor in warm natural light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWDLjOZUb6gQTYJmMKEFbQmMYVa2fjTz5qF7LEC_h4kuwdOzozt-eoe2Q6qx5NFNvc6_eQZN5cpa44kMOGVP4CRlAJztommG6sA5FzAC4EzcCyCWvXW4-uzhlOxAiVZC8oUsBjfb80iln4WqF-aR9Dh2XAj3QrbA60i5En8VI-88QW2PARaPyq5mJhNWjca1KPmVXVHPW4YOc7HBq1Rf8afKgcJ8V756tshNvl5dGez4ooS9wMZlGhoA"/>
 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent"></div>
 <div className="absolute bottom-3 left-3 text-canvas">
@@ -418,20 +431,21 @@ export default function Home() {
 <p className="font-body-sm text-body-sm text-ink-variant mt-1">Multi-level track physics, handheld optical microscopes, and advanced mechanical building sets.</p>
 </div>
 </div>
-<Link className="mt-space-lg w-full py-2.5 bg-[#0b3359] hover:bg-[#0b3359]/90 text-canvas text-center font-label-md text-label-md rounded-xl border border-ink shadow-[2px_2px_0px_#1E2A38] transition-colors flex items-center justify-center gap-1" to="/collections/big-kids">
+<Link className="mt-space-lg w-full py-2.5 bg-pine hover:bg-holly text-white text-center font-label-md text-label-md rounded-xl border border-ink shadow-[2px_2px_0px_#1E2A38] transition-colors flex items-center justify-center gap-1" to="/collections/big-kids">
 <span className="">Shop Ages 5+</span>
 <span className="material-symbols-outlined text-sm">arrow_forward</span>
 </Link>
 </div>
 </div>
 </div>
+</div>
 </section></FadeInUp>
 
-<FadeInUp><section className="w-full px-gutter py-space-2xl bg-[#F4F1EA]-low border-y-2 border-ink">
+<FadeInUp><section className="w-full px-gutter py-space-2xl bg-[#F4F1EA] border-y-2 border-ink">
 <div className="max-w-7xl mx-auto flex flex-col gap-space-lg">
 <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
 <div>
-<span className="font-label-sm text-label-sm uppercase tracking-wider text-coral font-bold">PARENT-FAVORITES</span>
+<span className="font-label-sm text-label-sm uppercase tracking-wider text-pine font-bold">PARENT-FAVORITES</span>
 <h2 className="font-headline-lg text-headline-lg text-ink tracking-tight mt-1">Award-Winning Bestsellers</h2>
 </div>
 
@@ -450,8 +464,8 @@ export default function Home() {
       type="button"
       className={`group relative shrink-0 px-4 py-2 rounded-full font-label-md text-sm transition-all duration-200 flex items-center gap-2 border-2 select-none cursor-pointer ${
         isActive 
-          ? 'bg-coral text-canvas border-ink shadow-[3px_3px_0px_#1E2A38] font-black -translate-y-0.5' 
-          : 'bg-[#F4F1EA] hover:bg-white text-ink border-ink/30 hover:border-ink hover:shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 font-bold active:translate-y-0 active:shadow-none'
+          ? 'bg-holly text-white border-ink shadow-[3px_3px_0px_#1E2A38] font-black -translate-y-0.5' 
+          : 'bg-white hover:bg-frost text-ink border-pine/30 hover:border-pine hover:shadow-[3px_3px_0px_#1E2A38] hover:-translate-y-0.5 font-bold active:translate-y-0 active:shadow-none'
       }`}
     >
       <span className={`text-base transition-transform duration-200 ${isActive ? 'scale-110' : 'group-hover:scale-125'}`}>
@@ -487,7 +501,7 @@ export default function Home() {
 <div className="flex items-center justify-center pt-6">
   <Link
     to={getCollectionLink(activeBestsellerTab).path}
-    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#0b3359] hover:bg-[#0b3359]/90 text-white font-bold text-sm border border-ink shadow-[2px_2px_0px_#1E2A38] transition-all hover:-translate-y-0.5 active:translate-y-0"
+    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-pine hover:bg-holly text-white font-bold text-sm border border-ink shadow-[2px_2px_0px_#1E2A38] transition-all hover:-translate-y-0.5 active:translate-y-0"
   >
     <span>{getCollectionLink(activeBestsellerTab).label}</span>
     <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -499,9 +513,24 @@ export default function Home() {
 
 
 <FadeInUp><section className="w-full px-gutter py-space-2xl bg-canvas" id="toy-quiz">
-<div className="max-w-4xl mx-auto rounded-3xl bg-[#F4F1EA]-lowest border-2 border-ink shadow-[8px_8px_0px_#1E2A38] p-space-lg lg:p-space-2xl relative overflow-hidden">
+<div className="max-w-4xl mx-auto rounded-3xl bg-white border-2 border-ink shadow-[8px_8px_0px_#1E2A38] p-space-lg lg:p-space-2xl relative overflow-hidden">
+{/* Decorative Holly Corner Accents */}
+<svg aria-hidden="true" className="pointer-events-none absolute top-3 left-3 w-10 h-10 opacity-85" viewBox="0 0 48 48" fill="none">
+  <path d="M8 22C14 14 22 14 24 22C18 26 12 26 8 22Z" fill="#1B5E3A" stroke="#1E2A38" strokeWidth="1.5"/>
+  <path d="M22 8C30 14 30 22 22 24C18 18 18 12 22 8Z" fill="#2ECC71" stroke="#1E2A38" strokeWidth="1.5"/>
+  <circle cx="22" cy="22" r="3.5" fill="#D62839" stroke="#1E2A38" strokeWidth="1.5"/>
+  <circle cx="27" cy="25" r="3" fill="#D62839" stroke="#1E2A38" strokeWidth="1.5"/>
+  <circle cx="19" cy="27" r="3" fill="#D62839" stroke="#1E2A38" strokeWidth="1.5"/>
+</svg>
+<svg aria-hidden="true" className="pointer-events-none absolute top-3 right-3 w-10 h-10 opacity-85 scale-x-[-1]" viewBox="0 0 48 48" fill="none">
+  <path d="M8 22C14 14 22 14 24 22C18 26 12 26 8 22Z" fill="#1B5E3A" stroke="#1E2A38" strokeWidth="1.5"/>
+  <path d="M22 8C30 14 30 22 22 24C18 18 18 12 22 8Z" fill="#2ECC71" stroke="#1E2A38" strokeWidth="1.5"/>
+  <circle cx="22" cy="22" r="3.5" fill="#D62839" stroke="#1E2A38" strokeWidth="1.5"/>
+  <circle cx="27" cy="25" r="3" fill="#D62839" stroke="#1E2A38" strokeWidth="1.5"/>
+  <circle cx="19" cy="27" r="3" fill="#D62839" stroke="#1E2A38" strokeWidth="1.5"/>
+</svg>
 <div className="space-y-space-xs text-center max-w-2xl mx-auto">
-<span className="px-3.5 py-1 rounded-full bg-coral text-canvas font-label-sm text-label-sm font-bold border border-ink inline-block">
+<span className="px-3.5 py-1 rounded-full bg-pine text-canvas font-label-sm text-label-sm font-bold border border-ink inline-block">
           Interactive Matchmaker
         </span>
 <h2 className="font-headline-lg text-headline-lg text-ink tracking-tight">Find Your Child's Exact Match in 45 Seconds</h2>
@@ -526,8 +555,8 @@ export default function Home() {
       type="button"
       className={`quiz-age-btn px-4 py-3 rounded-xl border-2 font-label-md text-label-md text-center transition-all ${
         quizAge === age.id 
-          ? 'active-quiz-chip bg-coral text-canvas border-ink shadow-[3px_3px_0px_#1E2A38] font-bold' 
-          : 'bg-[#F4F1EA] border-ink text-ink hover:bg-[#F4F1EA]-high'
+          ? 'active-quiz-chip bg-holly text-white border-ink shadow-[3px_3px_0px_#1E2A38] ring-2 ring-holiday-gold/50 font-bold' 
+          : 'bg-[#F4F1EA] border-pine/30 text-ink hover:bg-frost hover:border-pine'
       }`}
     >
       {age.label}
@@ -541,9 +570,9 @@ export default function Home() {
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm" id="quiz-goal-group">
   {[
     { id: 'creative', icon: 'draw', iconColor: 'text-coral', label: 'Creative Drawing & Fine Motor Control' },
-    { id: 'stem', icon: 'precision_manufacturing', iconColor: 'text-tertiary', label: 'Spatial STEM & Building Physics' },
+    { id: 'stem', icon: 'precision_manufacturing', iconColor: 'text-pine', label: 'Spatial STEM & Building Physics' },
     { id: 'focus', icon: 'self_improvement', iconColor: 'text-coral', label: 'Deep Calm Focus (Zero Screen Meltdowns)' },
-    { id: 'phonics', icon: 'spellcheck', iconColor: 'text-secondary', label: 'Early Phonics, Words & Math Numbers' }
+    { id: 'phonics', icon: 'spellcheck', iconColor: 'text-periwinkle', label: 'Early Phonics, Words & Math Numbers' }
   ].map(goal => (
     <button 
       key={goal.id}
@@ -551,11 +580,11 @@ export default function Home() {
       type="button"
       className={`quiz-goal-btn px-4 py-3 rounded-xl border-2 font-label-md text-label-md text-left flex items-center gap-3 transition-all ${
         quizGoal === goal.id 
-          ? 'active-quiz-chip bg-secondary-fixed text-on-secondary-fixed border-ink shadow-[3px_3px_0px_#1E2A38] font-bold' 
-          : 'bg-[#F4F1EA] border-ink text-ink hover:bg-[#F4F1EA]-high'
+          ? 'active-quiz-chip bg-pine text-white border-ink shadow-[3px_3px_0px_#1E2A38] ring-2 ring-holiday-gold/50 font-bold' 
+          : 'bg-[#F4F1EA] border-pine/30 text-ink hover:bg-frost hover:border-pine'
       }`}
     >
-      <span className={`material-symbols-outlined ${goal.iconColor}`}>{goal.icon}</span>
+      <span className={`material-symbols-outlined ${quizGoal === goal.id ? 'text-holiday-gold' : goal.iconColor}`}>{goal.icon}</span>
       <span className="font-semibold text-sm sm:text-base">{goal.label}</span>
     </button>
   ))}
@@ -571,7 +600,7 @@ export default function Home() {
     }, 100);
   }}
   type="button"
-  className="w-full sm:w-auto px-8 py-3.5 bg-coral text-canvas-fixed rounded-xl font-label-lg text-label-lg transition-all flex items-center justify-center gap-2 hover:bg-coral-fixed shadow-[3px_3px_0px_#1E2A38] border-2 border-ink hover:-translate-y-0.5 active:translate-y-0"
+  className="christmas-btn-glow w-full sm:w-auto px-8 py-3.5 bg-holly text-white rounded-xl font-label-lg text-label-lg transition-all flex items-center justify-center gap-2 hover:bg-pine border-2 border-ink hover:-translate-y-0.5 active:translate-y-0"
 >
   <span>Show My 3 Personalized Matches</span>
   <span className="material-symbols-outlined text-base" style={{fontVariationSettings: '"FILL" 1'}}>arrow_forward</span>
@@ -696,7 +725,7 @@ export default function Home() {
             <div className="border-t border-ink/10 pt-4 flex flex-col sm:flex-row gap-2.5">
               <Link
                 to="/products/drawing-robot"
-                className="flex-1 text-center px-4 py-2.5 rounded-xl bg-coral hover:bg-coral/90 text-white font-display font-bold text-xs sm:text-sm border-2 border-ink shadow-[2px_2px_0px_#1E2A38] active:translate-y-0.5 transition-all"
+                className="flex-1 text-center px-4 py-2.5 rounded-xl bg-holly hover:bg-pine text-white font-display font-bold text-xs sm:text-sm border-2 border-ink shadow-[2px_2px_0px_#1E2A38] active:translate-y-0.5 transition-all"
               >
                 Get Drawing Robot
               </Link>
@@ -717,22 +746,22 @@ export default function Home() {
             return (
               <div
                 key={idx}
-                className={`bg-white rounded-2xl border-2 border-ink shadow-[3px_3px_0px_#1E2A38] transition-all overflow-hidden ${
-                  isOpen ? 'ring-2 ring-coral/20' : ''
+                className={`bg-white rounded-2xl border-2 border-pine/40 shadow-[3px_3px_0px_#1E2A38] transition-all overflow-hidden ${
+                  isOpen ? 'ring-2 ring-holly/25 border-holly' : ''
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenHomeFaq(prev => prev === idx ? null : idx)}
-                  className="w-full p-4 sm:p-5 flex items-center justify-between text-left font-display font-bold text-sm sm:text-base text-ink gap-3.5 select-none cursor-pointer hover:bg-black/[0.02] transition-colors"
+                  className="w-full p-4 sm:p-5 flex items-center justify-between text-left font-display font-bold text-sm sm:text-base text-ink gap-3.5 select-none cursor-pointer hover:bg-frost/50 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-coral/10 text-coral font-black text-xs flex items-center justify-center shrink-0 border border-coral/30">
+                    <span className="w-6 h-6 rounded-full bg-holly/10 text-holly font-black text-xs flex items-center justify-center shrink-0 border border-holly/30">
                       Q
                     </span>
                     <span>{item.question}</span>
                   </div>
-                  <div className={`w-7 h-7 rounded-full border border-ink/20 flex items-center justify-center shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 bg-coral text-white border-coral' : 'bg-[#F4F1EA] text-ink'}`}>
+                  <div className={`w-7 h-7 rounded-full border border-ink/20 flex items-center justify-center shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 bg-holly text-white border-holly' : 'bg-frost text-pine'}`}>
                     <span className="material-symbols-outlined text-base">expand_more</span>
                   </div>
                 </button>

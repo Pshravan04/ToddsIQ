@@ -7,6 +7,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { getProductByHandle, getProducts } from '../services/shopify/products';
 import ProductCard from '../components/ProductCard';
 import PaymentIcons from '../components/PaymentIcons';
+import { CandyStripeBar, HollyCorner } from '../components/ChristmasDecor';
 import drawingRobotImg from '../assets/drawing_companion_robot.jpg';
 import creativeRobotImg from '../assets/creative_potential_robot.jpg';
 import heroToysBannerImg from '../assets/hero_toys_banner.jpg';
@@ -361,7 +362,7 @@ export default function Product() {
 
       {/* STICKY BOTTOM BUY BAR (Fixed at bottom on all screens) */}
       <div 
-        className={`fixed bottom-0 left-0 w-full z-50 bg-white border-t-2 border-ink shadow-[0px_-4px_20px_rgba(30,42,56,0.15)] py-2.5 sm:py-3 px-3 sm:px-6 lg:px-8 flex items-center justify-between transition-transform duration-300 ${
+        className={`fixed bottom-0 left-0 w-full z-50 bg-white border-t-2 border-pine shadow-[0px_-4px_20px_rgba(30,42,56,0.15)] py-2.5 sm:py-3 px-3 sm:px-6 lg:px-8 flex items-center justify-between transition-transform duration-300 ${
           showSticky ? 'translate-y-0' : 'translate-y-full pointer-events-none'
         }`}
       >
@@ -375,11 +376,11 @@ export default function Product() {
               {cleanTitle || product.title}
             </h4>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-coral font-black text-sm sm:text-base leading-none">
+              <span className="text-holly font-black text-sm sm:text-base leading-none">
                 {formatPrice(finalPrice)}
               </span>
               {savings > 0 && (
-                <span className="bg-coral/10 text-coral text-[10px] font-black px-1.5 py-0.5 rounded-full border border-coral/30 hidden xs:inline-block">
+                <span className="bg-holly/10 text-holly text-[10px] font-black px-1.5 py-0.5 rounded-full border border-holly/30 hidden xs:inline-block">
                   Save {savings}%
                 </span>
               )}
@@ -401,7 +402,7 @@ export default function Product() {
           <button 
             onClick={handleAddToCart} 
             type="button"
-            className="hidden sm:inline-flex px-4 sm:px-5 py-2.5 rounded-xl bg-canvas hover:bg-[#F4F1EA] text-ink font-display font-bold text-xs sm:text-sm border-2 border-ink shadow-[2px_2px_0px_#1E2A38] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all items-center gap-1.5 cursor-pointer"
+            className="hidden sm:inline-flex px-4 sm:px-5 py-2.5 rounded-xl bg-pine hover:bg-pine/90 text-white font-display font-bold text-xs sm:text-sm border-2 border-ink shadow-[2px_2px_0px_#1E2A38] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-base">{added ? 'check' : 'shopping_bag'}</span>
             <span>{added ? 'Added!' : 'Add to Bag'}</span>
@@ -410,7 +411,7 @@ export default function Product() {
           <button 
             onClick={handleBuyNow} 
             type="button"
-            className="px-5 sm:px-7 py-2.5 rounded-xl bg-marigold hover:bg-marigold/90 text-ink font-display font-black text-xs sm:text-sm border-2 border-ink shadow-[3px_3px_0px_#1E2A38] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-4 sm:px-7 py-2.5 rounded-xl bg-holly hover:bg-holly/90 text-white font-display font-black text-xs sm:text-sm border-2 border-ink shadow-[3px_3px_0px_#1E2A38] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <span>Buy Now</span>
             <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -418,12 +419,12 @@ export default function Product() {
         </div>
       </div>
 
-      <div className="w-full bg-[#F4EFE6] border-b border-ink/5 py-2.5 px-4 sm:px-6 lg:px-8">
+      <div className="w-full bg-frost border-b border-pine/15 py-2.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-ink-muted">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <Link to="/" className="hover:text-coral transition-colors">Home</Link>
+            <Link to="/" className="hover:text-holly transition-colors">Home</Link>
             <span className="material-symbols-outlined text-xs">chevron_right</span>
-            <span className="text-teal font-bold bg-teal/10 px-2.5 py-0.5 rounded-full">Ages {product.ageBand || '3-8'}</span>
+            <span className="text-pine font-bold bg-pine/10 px-2.5 py-0.5 rounded-full border border-pine/20">Ages {product.ageBand || '3-8'}</span>
             <span className="material-symbols-outlined text-xs">chevron_right</span>
             <span className="text-ink font-bold">{product.title}</span>
           </div>
@@ -436,10 +437,12 @@ export default function Product() {
             
             {/* LEFT COLUMN: GALLERY */}
             <div className="lg:col-span-7 flex flex-col gap-4">
-              <div className="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-square bg-white rounded-3xl p-6 sm:p-10 border-2 border-ink shadow-card flex items-center justify-center overflow-hidden">
+              <div className="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-square bg-white rounded-3xl p-5 sm:p-10 border-2 border-pine/40 shadow-card flex items-center justify-center overflow-hidden">
+                <CandyStripeBar className="absolute top-0 left-0 right-0" />
+                <HollyCorner position="top-right" />
                 {savings > 0 && (
                   <div className="absolute top-4 left-4 z-20 flex flex-col gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-coral text-canvas border-2 border-ink font-bold text-xs shadow-[2px_2px_0px_#1E2A38]">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-holly text-white border-2 border-ink font-bold text-xs shadow-[2px_2px_0px_#1E2A38]">
                       Save {savings}%
                     </span>
                   </div>
@@ -450,9 +453,9 @@ export default function Product() {
               </div>
 
               {/* Thumbnails */}
-              <div className="grid grid-cols-5 gap-3">
+              <div className="grid grid-cols-5 gap-2 sm:gap-3">
                 {displayImages.map((imgUrl, idx) => (
-                  <button key={idx} onClick={() => setActiveImage(imgUrl)} className={`gallery-thumb p-1.5 rounded-2xl bg-white border-2 shadow-sm transition-transform hover:-translate-y-1 ${activeImage === imgUrl ? 'border-coral' : 'border-ink/15'}`}>
+                  <button key={idx} onClick={() => setActiveImage(imgUrl)} className={`gallery-thumb p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-white border-2 shadow-sm transition-transform hover:-translate-y-1 ${activeImage === imgUrl ? 'border-holly' : 'border-ink/15'}`}>
                     <div className="aspect-square rounded-xl bg-canvas flex items-center justify-center overflow-hidden">
                       <img alt={`${product.title} thumbnail ${idx}`} className="w-full h-full object-cover" src={imgUrl}/>
                     </div>
@@ -463,7 +466,9 @@ export default function Product() {
 
             {/* RIGHT COLUMN: DETAILS */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-5">
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-ink shadow-lift flex flex-col gap-6 relative">
+              <div className="bg-white rounded-3xl p-5 sm:p-8 border-2 border-pine/40 shadow-lift flex flex-col gap-5 sm:gap-6 relative overflow-hidden">
+                <CandyStripeBar className="absolute top-0 left-0 right-0" />
+                <HollyCorner position="top-right" />
                 
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
@@ -622,12 +627,12 @@ export default function Product() {
                                    }} 
                                    className={`flex flex-col text-left p-4 rounded-2xl border-2 transition-all duration-200 relative overflow-hidden active:scale-[0.99] cursor-pointer ${
                                      isSelected 
-                                       ? 'bg-gradient-to-r from-coral/10 via-coral/5 to-white border-coral shadow-[3px_3px_0px_#1E2A38] -translate-y-0.5' 
-                                       : 'bg-white border-ink/15 hover:border-ink/40 hover:-translate-y-0.5 hover:shadow-xs'
+                                       ? 'bg-gradient-to-r from-holly/10 via-holly/5 to-white border-holly shadow-[3px_3px_0px_#1E2A38] -translate-y-0.5' 
+                                       : 'bg-white border-pine/20 hover:border-pine hover:-translate-y-0.5 hover:shadow-xs'
                                    }`}
                                  >
                                    {opt.badges && opt.badges[i] && (
-                                     <div className="absolute top-0 right-0 bg-marigold text-ink text-[10px] font-bold px-3 py-0.5 rounded-bl-xl border-b-2 border-l-2 border-ink shadow-xs">
+                                     <div className="absolute top-0 right-0 bg-pine text-white text-[10px] font-bold px-3 py-0.5 rounded-bl-xl border-b-2 border-l-2 border-ink shadow-xs">
                                        {opt.badges[i]}
                                      </div>
                                    )}
@@ -639,7 +644,7 @@ export default function Product() {
                                        <span className="text-xs text-ink-muted pr-12">{opt.subtitles[i]}</span>
                                      </div>
                                      <div className="flex flex-col items-end text-right min-w-[70px]">
-                                       {price != null && <span className={`font-display font-bold text-lg ${isSelected ? 'text-coral' : 'text-ink'}`}>${price.toFixed(2)}</span>}
+                                       {price != null && <span className={`font-display font-bold text-lg ${isSelected ? 'text-holly' : 'text-ink'}`}>${price.toFixed(2)}</span>}
                                        {compPrice != null && <span className="text-xs text-ink-light line-through font-semibold">${compPrice.toFixed(2)}</span>}
                                      </div>
                                    </div>
@@ -682,15 +687,15 @@ export default function Product() {
                                   }} 
                                   className={`group relative flex flex-col items-center justify-center p-3 sm:p-3.5 rounded-2xl border-2 transition-all duration-200 cursor-pointer overflow-hidden text-center active:scale-[0.97] ${
                                     isSelected 
-                                      ? 'bg-gradient-to-b from-coral/10 via-coral/5 to-white border-coral shadow-[3px_3px_0px_#1E2A38] -translate-y-0.5 ring-2 ring-coral/20' 
-                                      : 'bg-white border-ink/15 hover:border-ink/40 hover:bg-canvas/40 hover:-translate-y-0.5 hover:shadow-xs text-ink'
+                                      ? 'bg-gradient-to-b from-holly/10 via-holly/5 to-white border-holly shadow-[3px_3px_0px_#1E2A38] -translate-y-0.5 ring-2 ring-holly/20' 
+                                      : 'bg-white border-pine/20 hover:border-pine hover:bg-frost/40 hover:-translate-y-0.5 hover:shadow-xs text-ink'
                                   }`}
                                 >
                                   {/* Top-right active check badge or empty radio */}
                                   <div className={`absolute top-2 right-2 w-4 h-4 rounded-full flex items-center justify-center transition-all ${
                                     isSelected 
-                                      ? 'bg-coral text-white scale-100 shadow-xs' 
-                                      : 'border border-ink/20 bg-white/90 group-hover:border-ink/40'
+                                      ? 'bg-holly text-white scale-100 shadow-xs' 
+                                      : 'border border-ink/20 bg-white/90 group-hover:border-pine'
                                   }`}>
                                     {isSelected ? (
                                       <span className="material-symbols-outlined text-[11px] font-black leading-none">check</span>
@@ -701,8 +706,8 @@ export default function Product() {
                                   {parsed.badge && (
                                     <span className={`inline-block text-[9px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-full mb-1.5 border shadow-2xs ${
                                       isSelected 
-                                        ? 'bg-coral text-white border-coral' 
-                                        : 'bg-marigold/20 text-ink border-marigold/40'
+                                        ? 'bg-holly text-white border-holly' 
+                                        : 'bg-pine/10 text-pine border-pine/30'
                                     }`}>
                                       {parsed.badge}
                                     </span>
@@ -743,10 +748,10 @@ export default function Product() {
                 <div className="pt-2 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-ink flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-coral text-base">redeem</span>
+                      <span className="material-symbols-outlined text-holly text-base">redeem</span>
                       Bundle &amp; Save
                     </span>
-                    <span className="text-[11px] font-bold text-teal bg-teal/10 px-2.5 py-0.5 rounded-full border border-teal/30">
+                    <span className="text-[11px] font-bold text-pine bg-pine/10 px-2.5 py-0.5 rounded-full border border-pine/30">
                       Up to 25% OFF
                     </span>
                   </div>
@@ -766,13 +771,13 @@ export default function Product() {
                           onClick={() => setQty(tier.count)}
                           className={`relative w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                             isActive
-                              ? 'bg-coral/5 border-coral shadow-[3px_3px_0px_#1E2A38]'
-                              : 'bg-white border-ink/20 hover:border-ink'
+                              ? 'bg-holly/5 border-holly shadow-[3px_3px_0px_#1E2A38]'
+                              : 'bg-white border-ink/20 hover:border-pine'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                              isActive ? 'border-coral bg-coral' : 'border-ink/30 bg-white'
+                              isActive ? 'border-holly bg-holly' : 'border-ink/30 bg-white'
                             }`}>
                               {isActive && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
                             </span>
@@ -782,8 +787,8 @@ export default function Product() {
                                 {tier.badge && (
                                   <span className={`text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                                     tier.count === 2
-                                      ? 'bg-marigold text-ink border-ink/20'
-                                      : 'bg-coral text-white border-coral'
+                                      ? 'bg-pine text-white border-pine'
+                                      : 'bg-holly text-white border-holly'
                                   }`}>
                                     {tier.badge}
                                   </span>
@@ -817,13 +822,13 @@ export default function Product() {
                       <button onClick={() => setQty(qty + 1)} className="w-10 h-10 flex items-center justify-center font-bold text-ink hover:bg-black/5 rounded-xl text-xl">+</button>
                     </div>
                     
-                    <button ref={ctaRef} onClick={handleAddToCart} className="flex-1 py-4 px-4 rounded-2xl bg-marigold hover:opacity-90 text-ink font-display text-lg font-bold flex items-center justify-center gap-2 border-2 border-ink shadow-[4px_4px_0px_#1E2A38] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
+                    <button ref={ctaRef} onClick={handleAddToCart} className="christmas-btn-glow flex-1 py-3.5 sm:py-4 px-3 sm:px-4 rounded-2xl bg-pine hover:bg-pine/90 text-white font-display text-base sm:text-lg font-bold flex items-center justify-center gap-2 border-2 border-ink hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
                       <span className="material-symbols-outlined text-xl">{added ? 'check' : 'shopping_bag'}</span>
                       <span>{added ? 'Added to Bag!' : 'Add to Cart'}</span>
                     </button>
                   </div>
                   
-                  <button onClick={handleBuyNow} className="w-full py-3.5 rounded-2xl bg-coral text-white font-display text-lg font-bold border-2 border-ink shadow-[4px_4px_0px_#1E2A38] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
+                  <button onClick={handleBuyNow} className="christmas-btn-glow w-full py-3.5 rounded-2xl bg-holly hover:bg-holly/90 text-white font-display text-base sm:text-lg font-bold border-2 border-ink hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
                      Buy It Now
                   </button>
                 </div>

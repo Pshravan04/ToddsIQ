@@ -6,6 +6,9 @@ import { useCurrency } from '../context/CurrencyContext';
 import CartDrawer from './CartDrawer';
 import SearchOverlay from './SearchOverlay';
 import Logo from './Logo';
+import ChristmasSnowfall from './ChristmasSnowfall';
+import ChristmasLights from './ChristmasLights';
+import { CandyStripeBar } from './ChristmasDecor';
 
 const NAV = [
   {
@@ -64,6 +67,7 @@ export default function Layout({ children }) {
 
   return (
     <>
+      <ChristmasSnowfall />
       {/* Announcement Bar */}
       <div className="announcement-bar" role="region" aria-label="Announcements">
         {/* Desktop continuous infinite marquee */}
@@ -200,10 +204,12 @@ export default function Layout({ children }) {
           </nav>
         </div>
       </header>
+      <ChristmasLights />
 
       <main>{children}</main>
 
-      <footer className="bg-[#F4F1EA] border-t-2 border-ink pt-space-2xl pb-space-lg mt-space-xl">
+      <footer className="bg-[#F4F1EA] border-t-2 border-pine pt-0 pb-space-lg mt-space-xl relative overflow-hidden">
+        <CandyStripeBar className="mb-space-2xl" />
         <div className="container mx-auto px-gutter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-xl text-ink">
           <div className="space-y-4">
             <Link to="/" className="inline-block">
@@ -240,7 +246,7 @@ export default function Layout({ children }) {
             <p className="font-body-sm text-body-sm text-ink-variant">Get 10% off your first order plus free developmental play guides.</p>
             <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
               <input type="email" placeholder="Email address" className="w-full px-3 py-2 rounded-xl border-2 border-ink bg-canvas font-body-sm text-body-sm focus:outline-none focus:border-primary transition-colors" />
-              <button className="px-4 py-2 bg-coral text-canvas rounded-xl font-label-md text-label-md border-2 border-ink shadow-[2px_2px_0px_#1E2A38] hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">
+              <button className="px-4 py-2 bg-holly hover:bg-pine text-white rounded-xl font-label-md text-label-md border-2 border-ink shadow-[2px_2px_0px_#1E2A38] hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">
                 Join
               </button>
             </form>
@@ -275,8 +281,9 @@ export default function Layout({ children }) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed top-0 left-0 h-full w-[85vw] max-w-[400px] bg-canvas z-[2001] shadow-2xl overflow-y-auto border-r-2 border-ink"
+              className="fixed top-0 left-0 h-full w-[85vw] max-w-[400px] bg-canvas z-[2001] shadow-2xl overflow-y-auto border-r-2 border-pine"
             >
+              <CandyStripeBar />
               <div className="p-6 flex items-center justify-between border-b border-surface-container">
                 <span className="font-display-hero text-2xl font-bold text-ink">Menu</span>
                 <button onClick={() => setMobileMenuOpen(false)} className="w-10 h-10 rounded-full bg-[#F4F1EA] flex items-center justify-center">
@@ -313,16 +320,16 @@ export default function Layout({ children }) {
                 <div className="pt-4 mt-2 border-t border-surface-container flex flex-col gap-1">
                   <span className="px-4 py-1.5 text-xs font-bold text-ink-variant uppercase tracking-wider block">Help & Guarantees</span>
                   <Link to="/faq" onClick={() => setMobileMenuOpen(false)} className="px-4 py-2 rounded-xl hover:bg-[#F4F1EA] text-sm font-bold text-ink flex items-center gap-2">
-                    <span className="material-symbols-outlined text-base text-coral">help</span> FAQ & Help Center
+                    <span className="material-symbols-outlined text-base text-holly">help</span> FAQ & Help Center
                   </Link>
                   <Link to="/track" onClick={() => setMobileMenuOpen(false)} className="px-4 py-2 rounded-xl hover:bg-[#F4F1EA] text-sm font-bold text-ink flex items-center gap-2">
-                    <span className="material-symbols-outlined text-base text-coral">local_shipping</span> Track Order
+                    <span className="material-symbols-outlined text-base text-pine">local_shipping</span> Track Order
                   </Link>
                   <Link to="/shipping" onClick={() => setMobileMenuOpen(false)} className="px-4 py-2 rounded-xl hover:bg-[#F4F1EA] text-sm font-bold text-ink flex items-center gap-2">
-                    <span className="material-symbols-outlined text-base text-coral">inventory_2</span> Shipping Policy
+                    <span className="material-symbols-outlined text-base text-holly">inventory_2</span> Shipping Policy
                   </Link>
                   <Link to="/refund-policy" onClick={() => setMobileMenuOpen(false)} className="px-4 py-2 rounded-xl hover:bg-[#F4F1EA] text-sm font-bold text-ink flex items-center gap-2">
-                    <span className="material-symbols-outlined text-base text-coral">verified_user</span> 30-Day Guarantee & Returns
+                    <span className="material-symbols-outlined text-base text-pine">verified_user</span> 30-Day Guarantee & Returns
                   </Link>
                 </div>
               </div>
@@ -351,7 +358,7 @@ function NavItem({ item }) {
           <button 
             type="button"
             onClick={() => setIsHovered(prev => !prev)}
-            className={`nav-link${item.sale ? ' nav-link-sale' : ''} ${isHovered ? 'bg-[#F4F1EA]-high text-ink rounded-full' : ''}`}
+            className={`nav-link${item.sale ? ' nav-link-sale' : ''} ${isHovered ? 'bg-[#F4F1EA] text-ink rounded-full' : ''}`}
           >
             {item.label}
             <motion.svg 
