@@ -23,7 +23,7 @@ const NAV = [
   { label: 'About Us',     href: '/about' },
   { label: 'Best Sellers', href: '/collections/best-sellers' },
   { label: 'Contact Us',   href: '/contact' },
-  { label: '🔥 Sale',      href: '/collections/sale', sale: true },
+  { label: '🎄 Christmas Sales', href: '/collections/sale', sale: true },
 ];
 
 
